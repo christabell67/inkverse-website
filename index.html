@@ -3,1276 +3,239 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#d9c7ff">
-  <meta name="description" content="INKVERSE - Your creative universe for stories, manga, art and imagination.">
+  <meta name="theme-color" content="#fff5fb">
   <title>INKVERSE | Your Creative Universe</title>
   <link rel="stylesheet" href="style.css">
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    body {
-      min-height: 100vh;
-      margin: 0;
-    }
-
-    .app-layout {
-      display: flex;
-      min-height: 100vh;
-    }
-
-    .sidebar {
-      width: 245px;
-      min-width: 245px;
-      min-height: 100vh;
-      padding: 22px 15px;
-      box-sizing: border-box;
-      background: rgba(255,255,255,.96);
-      box-shadow: 5px 0 25px rgba(80,40,130,.12);
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow-y: auto;
-    }
-
-    .sidebar-logo {
-      font-size: 26px;
-      font-weight: bold;
-      text-align: center;
-      color: #9145d0;
-      margin-bottom: 25px;
-    }
-
-    .sidebar-label {
-      color: #9877b5;
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 1.5px;
-      margin: 22px 10px 9px;
-    }
-
-    .sidebar a {
-      display: block;
-      padding: 10px 12px;
-      margin: 4px 0;
-      border-radius: 12px;
-      color: #51466e;
-      text-decoration: none;
-      font-weight: bold;
-      transition: .2s;
-    }
-
-    .sidebar a:hover,
-    .sidebar a.active {
-      background: linear-gradient(90deg,#ffd5ef,#d8d9ff,#c7f3ff);
-      color: #7040ae;
-      transform: translateX(3px);
-    }
-
-    .main-area {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .topbar {
-      background: rgba(255,255,255,.9);
-      padding: 15px 25px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .topbar h2 {
-      margin: 0;
-      color: #8145bd;
-    }
-
-    button {
-      cursor: pointer;
-      font: inherit;
-    }
-
-    .topbar button,
-    .hero button,
-    .card button,
-    .accessibility button,
-    .creative-studio-card button {
-      border: none;
-      border-radius: 25px;
-      padding: 11px 18px;
-      background: linear-gradient(90deg,#ff61a9,#a16bff,#50bdf4);
-      color: white;
-      font-weight: bold;
-      margin: 4px;
-    }
-
-    .page-section {
-      display: none;
-      scroll-margin-top: 20px;
-      padding: 25px;
-      animation: pageAppear .3s ease;
-    }
-
-    #home {
-      display: block;
-    }
-
-    @keyframes pageAppear {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero {
-      padding: 65px 30px;
-      text-align: center;
-      background: linear-gradient(120deg,#ffb8e1,#c8bdff,#a9e8ff,#baf5d6);
-      border-radius: 0 0 25px 25px;
-    }
-
-    .hero h1 {
-      color: #7040ae;
-      font-size: clamp(30px,5vw,52px);
-    }
-
-    .welcome-panel {
-      margin: 25px;
-      padding: 25px;
-      border-radius: 22px;
-      background: white;
-      box-shadow: 0 5px 22px rgba(100,50,160,.12);
-    }
-
-    .section-title {
-      color: #8145bd;
-    }
-
-    .cards,
-    .creative-studios-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-      gap: 18px;
-      margin-top: 20px;
-    }
-
-    .card,
-    .creative-studio-card {
-      padding: 22px;
-      border-radius: 18px;
-      background: linear-gradient(135deg,#fff,#f5edff,#e9f8ff);
-      border: 1px solid #e5d8fa;
-      box-shadow: 0 5px 18px rgba(80,40,130,.09);
-      overflow-wrap: anywhere;
-    }
-
-    .card h3,
-    .creative-studio-card h2 {
-      color: #8145bd;
-    }
-
-    .creative-studio-card h2 {
-      font-size: 19px;
-    }
-
-    .feature-card {
-      min-height: 150px;
-    }
-
-    .rainbow-heading {
-      background: linear-gradient(90deg,#ff4fa3,#9b65ff,#39bdf8,#39d98a,#ffc247);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .planned-label {
-      display: inline-block;
-      padding: 5px 10px;
-      border-radius: 20px;
-      background: #eee5ff;
-      color: #7040ae;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    .upload-box {
-      margin: 25px 0;
-      padding: 30px;
-      border: 3px dashed #ad80f5;
-      border-radius: 22px;
-      background: linear-gradient(135deg,#fff0f8,#f1eaff,#e9f8ff);
-      text-align: center;
-    }
-
-    .upload-box input {
-      display: block;
-      max-width: 100%;
-      margin: 20px auto;
-      padding: 12px;
-      border-radius: 12px;
-      background: white;
-    }
-
-    #uploaded-creative-files {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-      gap: 20px;
-      margin-top: 25px;
-    }
-
-    .uploaded-file-card {
-      padding: 20px;
-      border-radius: 18px;
-      background: linear-gradient(135deg,#fff,#f3ecff,#eaf8ff);
-      border: 1px solid #e1d4ff;
-      overflow-wrap: anywhere;
-    }
-
-    .uploaded-file-card img,
-    .uploaded-file-card video {
-      display: block;
-      max-width: 100%;
-      border-radius: 12px;
-      margin: 12px auto;
-    }
-
-    .uploaded-file-card audio {
-      max-width: 100%;
-    }
-
-    .uploaded-file-card button {
-      margin-top: 15px;
-      border: none;
-      border-radius: 20px;
-      padding: 10px 15px;
-      background: #e9dafa;
-      color: #57368b;
-    }
-
-    .inkwave-intro {
-      padding: 30px;
-      border-radius: 24px;
-      background: linear-gradient(135deg,#d9c7ff,#c6edff,#ffd9ef);
-      color: #49316d;
-      margin-bottom: 22px;
-    }
-
-    .inkwave-intro h2 {
-      font-size: 48px;
-      margin: 8px 0;
-      color: #8145bd;
-    }
-
-    .inkwave-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-      gap: 16px;
-      margin: 20px 0;
-    }
-
-    .inkwave-tool {
-      background: white;
-      padding: 20px;
-      border-radius: 18px;
-      box-shadow: 0 5px 18px rgba(80,40,130,.10);
-      border: 2px solid #eee1ff;
-    }
-
-    .inkwave-tool h3 {
-      color: #8145bd;
-    }
-
-    .inkwave-tool button,
-    .inkwave-chat-actions button {
-      padding: 12px 18px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(90deg,#a66bea,#729de9,#e88ec9);
-      color: white;
-      font-weight: bold;
-    }
-
-    .inkwave-workspace {
-      background: white;
-      padding: 25px;
-      border-radius: 22px;
-      border: 2px solid #eadcff;
-      box-shadow: 0 5px 22px rgba(100,50,160,.12);
-    }
-
-    .inkwave-workspace label {
-      display: block;
-      font-weight: bold;
-      margin: 15px 0 7px;
-      color: #65428d;
-    }
-
-    .inkwave-workspace select,
-    .inkwave-workspace textarea {
-      width: 100%;
-      padding: 12px;
-      border: 2px solid #e3d4f5;
-      border-radius: 12px;
-      font: inherit;
-      box-sizing: border-box;
-    }
-
-    .inkwave-workspace textarea {
-      min-height: 120px;
-      resize: vertical;
-    }
-
-    .inkwave-chat {
-      background: linear-gradient(135deg,#fbf7ff,#f0f8ff);
-      border: 2px solid #eadcff;
-      border-radius: 18px;
-      padding: 18px;
-      min-height: 200px;
-      max-height: 450px;
-      overflow-y: auto;
-      margin: 20px 0;
-    }
-
-    .inkwave-message {
-      padding: 15px;
-      border-radius: 15px;
-      margin-bottom: 14px;
-      line-height: 1.7;
-      overflow-wrap: anywhere;
-    }
-
-    .assistant-message {
-      background: white;
-      border: 1px solid #e5d5fa;
-      color: #49316d;
-      margin-right: 25px;
-    }
-
-    .user-message {
-      background: #e8ddff;
-      color: #49316d;
-      margin-left: 25px;
-    }
-
-    .inkwave-chat-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 15px;
-    }
-
-    .inkwave-response {
-      min-height: 40px;
-      padding: 18px;
-      border-radius: 15px;
-      background: #f5efff;
-      margin-top: 18px;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      line-height: 1.8;
-    }
-
-    footer {
-      padding: 30px;
-      text-align: center;
-      background: linear-gradient(120deg,#fbd8ee,#e3d9ff,#d4f1ff);
-      color: #6041a5;
-    }
-
-    dialog {
-      border: 2px solid #e5d5fa;
-      border-radius: 20px;
-      padding: 25px;
-      max-width: 420px;
-      width: calc(100% - 50px);
-    }
-
-    dialog::backdrop {
-      background: rgba(40,20,60,.45);
-    }
-
-    dialog label {
-      display: block;
-      margin-top: 12px;
-      font-weight: bold;
-    }
-
-    dialog input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 10px;
-      margin-top: 5px;
-      border: 1px solid #d8c7ed;
-      border-radius: 10px;
-    }
-
-    @media(max-width:850px) {
-      .app-layout {
-        flex-direction: column;
-      }
-
-      .sidebar {
-        position: relative;
-        width: auto;
-        min-width: 0;
-        height: auto;
-        min-height: 0;
-      }
-
-      .sidebar nav {
-        display: grid;
-        grid-template-columns: repeat(2,minmax(0,1fr));
-        gap: 5px;
-      }
-    }
-
-    @media(max-width:600px) {
-      .page-section {
-        padding: 15px;
-      }
-
-      .inkwave-intro {
-        padding: 20px;
-      }
-
-      .inkwave-intro h2 {
-        font-size: 36px;
-      }
-
-      .inkwave-workspace {
-        padding: 15px;
-      }
-    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Nunito, sans-serif; background: #fffafd; color: #39334c; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .app { display: flex; min-height: 100vh; }
+    .sidebar { width: 245px; flex-shrink: 0; background: white; padding: 25px 17px; border-right: 1px solid #f1e8f5; }
+    .logo { font-size: 27px; font-weight: 900; letter-spacing: 1px; background: linear-gradient(90deg,#ff6d9e,#a47aff,#50bde9,#50cda8); background-clip: text; color: transparent; }
+    .tagline { font-size: 10px; color: #92899f; margin: 3px 0 27px; }
+    .profile { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 15px; background: #fff4fa; margin-bottom: 25px; }
+    .avatar { width: 39px; height: 39px; border-radius: 50%; background: linear-gradient(135deg,#ffc4df,#c7baff,#a9e8fa); display: grid; place-items: center; font-size: 21px; }
+    .profile small { display: block; color: #92899f; }
+    .nav-heading { font-size: 10px; font-weight: 900; letter-spacing: 1.4px; color: #aaa0b5; margin: 20px 10px 8px; }
+    .nav-link { display: flex; gap: 12px; align-items: center; padding: 10px 12px; margin: 3px 0; border-radius: 11px; color: #70677f; text-decoration: none; font-size: 13px; font-weight: 700; }
+    .nav-link:hover, .nav-link.active { background: linear-gradient(90deg,#fff0f7,#f1edff,#eaf8ff); color: #8156bc; }
+    .main { flex: 1; min-width: 0; padding: 25px 32px 50px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 25px; }
+    .search { width: min(380px,55%); border: 1px solid #eee5f2; background: white; border-radius: 30px; padding: 12px 17px; outline: none; }
+    .top-actions { display: flex; align-items: center; gap: 13px; }
+    .round-button { border: 0; background: white; border-radius: 50%; width: 40px; height: 40px; box-shadow: 0 3px 15px #44305b10; }
+    .welcome { position: relative; overflow: hidden; min-height: 250px; border-radius: 25px; padding: 35px; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: linear-gradient(110deg,#ffe8f2,#eeeaff 55%,#e3f7ff); }
+    .welcome h1 { font-size: clamp(27px,4vw,42px); margin: 8px 0; line-height: 1.15; }
+    .welcome p { color: #716880; max-width: 460px; line-height: 1.7; }
+    .rainbow-text { background: linear-gradient(90deg,#ff6c9f,#a16bdf,#48aee8,#39bfa0); background-clip: text; color: transparent; }
+    .primary-button { border: 0; color: white; font-weight: 900; padding: 12px 20px; border-radius: 25px; background: linear-gradient(90deg,#ff78a9,#a47aff,#55bde8); box-shadow: 0 6px 15px #a47aff35; }
+    .hero-art { width: 35%; max-width: 330px; min-width: 170px; border-radius: 20px; object-fit: cover; }
+    .section-title { display: flex; justify-content: space-between; align-items: center; margin: 30px 0 15px; }
+    .section-title h2 { margin: 0; font-size: 21px; }
+    .section-title a { color: #9871cb; font-size: 12px; font-weight: 800; text-decoration: none; }
+    .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 20px; }
+    .stat, .card { background: white; border: 1px solid #f1e9f4; border-radius: 18px; padding: 18px; box-shadow: 0 5px 20px #55406608; }
+    .stat-icon { font-size: 23px; }
+    .stat strong { display: block; font-size: 23px; margin-top: 7px; }
+    .stat small { color: #92899f; }
+    .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px; }
+    .card { padding: 0; overflow: hidden; }
+    .card img { width: 100%; height: 155px; object-fit: cover; display: block; }
+    .card-content { padding: 15px; }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0; color: #92899f; font-size: 12px; line-height: 1.6; }
+    .studio-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; }
+    .studio { border: 1px solid #f0e7f4; background: white; border-radius: 16px; padding: 18px 12px; text-align: center; color: #61566f; font-weight: 800; }
+    .studio span { display: block; font-size: 27px; margin-bottom: 8px; }
+    .studio:hover { background: #fff2f8; transform: translateY(-2px); }
+    .bottom-banner { margin-top: 28px; padding: 22px; border-radius: 19px; background: linear-gradient(100deg,#e9f8ff,#f5eaff,#fff0f6); }
+    .bottom-banner h3 { margin: 0 0 5px; }
+    .bottom-banner p { margin: 0; color: #82788e; font-size: 13px; }
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+    @media(max-width:1000px) { .sidebar { width: 210px; } .cards { grid-template-columns: repeat(2,1fr); } .studio-grid { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:700px) { .app { display: block; } .sidebar { width: 100%; border-right: 0; border-bottom: 1px solid #eee; padding: 15px; } .sidebar nav { display: flex; overflow-x: auto; gap: 5px; } .nav-heading { display: none; } .nav-link { white-space: nowrap; } .profile { display: none; } .main { padding: 18px; } .welcome { padding: 23px; } .hero-art { width: 35%; min-width: 110px; } .stats { grid-template-columns: repeat(2,1fr); } .cards { grid-template-columns: 1fr; } .topbar { flex-wrap: wrap; } .search { width: 100%; } }
   </style>
 </head>
-
 <body>
-
-<div class="app-layout">
-
-  <!-- SIDEBAR -->
+<div class="app">
   <aside class="sidebar">
-    <div class="sidebar-logo">🌈 INKVERSE</div>
-
-    <nav aria-label="INKVERSE navigation">
-
-      <p class="sidebar-label">MAIN</p>
-      <a href="#home" class="active">🏠 Home</a>
-      <a href="#discover">🔎 Discover</a>
-      <a href="#library">📚 Manga Library</a>
-      <a href="#my-creations">🗂️ My Creations</a>
-      <a href="#upload-centre">📤 Upload Centre</a>
-      <a href="#creative-studios">🎨 Creative Studios</a>
-
-      <p class="sidebar-label">CREATE</p>
-      <a href="#manga-studio">📖 Manga Studio</a>
-      <a href="#anime-studio">🎬 Anime Studio</a>
-      <a href="#webtoon-studio">🌸 Webtoon Studio</a>
-      <a href="#story-studio">✍️ Story Writing</a>
-      <a href="#world-builder">🌍 World Builder</a>
-      <a href="#characters">🧙 Characters</a>
-      <a href="#character-library">🧑‍🎨 Character Library</a>
-      <a href="#production">🎧 Production Studio</a>
-      <a href="#manga-video-studio">🎞️ Manga-to-Video Studio</a>
-      <a href="#cover-designer">🖼️ Cover Designer</a>
-      <a href="#chapter-preview">📖 Chapter Preview</a>
-      <a href="#story-timeline">⏳ Story Timeline</a>
-      <a href="#story-backup">💾 Story Backup</a>
-
-      <p class="sidebar-label">COMMUNITY</p>
-      <a href="#community">💜 Community</a>
-      <a href="#clubs">👥 Clubs and Groups</a>
-      <a href="#team-workspace">🤝 Team Workspace</a>
-      <a href="#competitions">🏆 Competitions</a>
-      <a href="#academy">🎓 Creator Academy</a>
-      <a href="#events">🎉 Events</a>
-      <a href="#creator-shop">🛍️ Creator Shop</a>
-      <a href="#collectibles">🎖️ Collectibles</a>
-      <a href="#audio-library">🎧 Audio Library</a>
-
-      <p class="sidebar-label">MORE TO EXPLORE</p>
-      <a href="#ai-studio">✨ AI Studio</a>
-      <a href="#lucky-tech-lab">🍀 Lucky Tech Lab</a>
-      <a href="#creator-statistics">📊 Creator Statistics</a>
-      <a href="#accessibility-studio">💜 Accessibility Studio</a>
-
-      <p class="sidebar-label">YOUR INKVERSE</p>
-      <a href="#story-memory-manager">🧠 Story Memory</a>
-      <a href="#inkwave">🌊 INKWAVE AI</a>
-      <a href="#founder">👑 Founder Centre</a>
-      <a href="#accessibility">♿ Accessibility Centre</a>
-      <a href="#settings">⚙️ Settings</a>
-
+    <div class="logo">✦ INKVERSE</div>
+    <div class="tagline">YOUR WORLD. YOUR STORY. YOUR UNIVERSE.</div>
+    <div class="profile">
+      <div class="avatar">🌸</div>
+      <div><strong id="profile-name">Creator</strong><small>Welcome back!</small></div>
+    </div>
+    <nav>
+      <div class="nav-heading">MAIN</div>
+      <a class="nav-link active" href="#home" onclick="showPage('home',this)">🏠 Home</a>
+      <a class="nav-link" href="#discover" onclick="showPage('discover',this)">🔎 Discover</a>
+      <a class="nav-link" href="#library" onclick="showPage('library',this)">📚 Manga Library</a>
+      <a class="nav-link" href="#my-creations" onclick="showPage('my-creations',this)">🎨 My Creations</a>
+      <a class="nav-link" href="#upload-centre" onclick="showPage('upload-centre',this)">📤 Upload Centre</a>
+      <div class="nav-heading">CREATE</div>
+      <a class="nav-link" href="#manga-studio" onclick="showPage('manga-studio',this)">🖋️ Manga Studio</a>
+      <a class="nav-link" href="#anime-studio" onclick="showPage('anime-studio',this)">🎬 Anime Studio</a>
+      <a class="nav-link" href="#webtoon-studio" onclick="showPage('webtoon-studio',this)">📱 Webtoon Studio</a>
+      <a class="nav-link" href="#story-studio" onclick="showPage('story-studio',this)">✍️ Story Writing</a>
+      <a class="nav-link" href="#world-builder" onclick="showPage('world-builder',this)">🏰 World Builder</a>
+      <a class="nav-link" href="#characters" onclick="showPage('characters',this)">🌟 Characters</a>
+      <div class="nav-heading">COMMUNITY</div>
+      <a class="nav-link" href="#community" onclick="showPage('community',this)">💬 Community</a>
+      <a class="nav-link" href="#clubs" onclick="showPage('clubs',this)">🫶 Clubs & Groups</a>
+      <a class="nav-link" href="#competitions" onclick="showPage('competitions',this)">🏆 Competitions</a>
+      <a class="nav-link" href="#events" onclick="showPage('events',this)">🎉 Events</a>
+      <div class="nav-heading">YOUR INKVERSE</div>
+      <a class="nav-link" href="#story-memory-manager" onclick="showPage('story-memory-manager',this)">🧠 Story Memory</a>
+      <a class="nav-link" href="#ai-studio" onclick="showPage('ai-studio',this)">✨ INKWAVE AI</a>
+      <a class="nav-link" href="#accessibility-centre" onclick="showPage('accessibility-centre',this)">♿ Accessibility Centre</a>
+      <a class="nav-link" href="#settings" onclick="showPage('settings',this)">⚙️ Settings</a>
     </nav>
   </aside>
 
-  <div class="main-area">
-
-    <!-- TOP BAR -->
+  <main class="main">
     <header class="topbar">
-      <h2>Your Creative Universe ✨</h2>
-      <div>
-        <button type="button" onclick="showLogin()">Log in</button>
-        <button type="button" onclick="showSignup()">Join INKVERSE</button>
+      <input class="search" type="search" placeholder="🔎 Search stories, characters, creators...">
+      <div class="top-actions">
+        <button class="round-button" aria-label="Notifications">🔔</button>
+        <button class="round-button" aria-label="Profile">🌸</button>
       </div>
     </header>
 
-    <main>
-
-      <!-- HOME -->
-      <section id="home" class="page-section hero">
-        <p>✨ WHERE IMAGINATION HAS NO LIMITS ✨</p>
-        <h1>Your World. Your Story. Your Universe.</h1>
-        <p>Where Imagination Becomes Infinite, and Every Creator Belongs.</p>
-        <button type="button" onclick="showSignup()">Create your account</button>
-
-        <div class="welcome-panel">
-          <h2>Welcome to INKVERSE 🌈</h2>
-          <p>A universe for stories, manga, animation, art, games and imagination.</p>
-          <p>Create something original, discover new ideas and explore your creative world.</p>
+    <section class="page-section active" id="home">
+      <div class="welcome">
+        <div>
+          <span class="rainbow-text"><strong>✦ YOUR CREATIVE UNIVERSE</strong></span>
+          <h1>Welcome to<br><span class="rainbow-text">INKVERSE!</span></h1>
+          <p>Where imagination becomes infinite and every creator belongs. Dream up stories, design characters and build worlds that are yours.</p>
+          <button class="primary-button" onclick="showPage('manga-studio')">Start Creating ✨</button>
         </div>
-      </section>
+        <img class="hero-art" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700" alt="Dreamlike fantasy castle landscape">
+      </div>
 
-      <!-- DISCOVER -->
-      <section id="discover" class="page-section">
-        <h2 class="section-title">🌟 Discover INKVERSE</h2>
-        <div class="cards">
-          <article class="card feature-card">
-            <h3>📚 Manga Library</h3>
-            <p>Discover manga, comics, webtoons and original stories.</p>
-          </article>
-          <article class="card feature-card">
-            <h3>🎬 Anime Universe</h3>
-            <p>Explore creator-made animation projects.</p>
-          </article>
-          <article class="card feature-card">
-            <h3>🌍 World Builder</h3>
-            <p>Explore kingdoms, planets and fictional universes.</p>
-          </article>
-          <article class="card feature-card">
-            <h3>🧙 Character Universe</h3>
-            <p>Meet original characters and their stories.</p>
-          </article>
-          <article class="card feature-card">
-            <h3>🎨 Creator Showcase</h3>
-            <p>Discover artwork and projects from creators.</p>
-          </article>
-          <article class="card feature-card">
-            <h3>🏆 Challenges</h3>
-            <p>Explore creative competitions and community events.</p>
-          </article>
-        </div>
-      </section>
+      <div class="stats">
+        <div class="stat"><span class="stat-icon">📖</span><strong>My Stories</strong><small>Your creative library</small></div>
+        <div class="stat"><span class="stat-icon">🎨</span><strong>My Artwork</strong><small>Your imagination</small></div>
+        <div class="stat"><span class="stat-icon">🌍</span><strong>My Worlds</strong><small>Worlds you've created</small></div>
+        <div class="stat"><span class="stat-icon">⭐</span><strong>My Characters</strong><small>Your original cast</small></div>
+      </div>
 
-      <!-- MANGA LIBRARY -->
-      <section id="library" class="page-section">
-        <h2 class="section-title">📚 Manga and Story Library</h2>
-        <p>Explore a home for manga, manhwa, webtoons, comics and original stories.</p>
-        <div class="cards">
-          <article class="card">
-            <h3>📖 Manga</h3>
-            <p>Discover manga projects and creator publications.</p>
-          </article>
-          <article class="card">
-            <h3>🌸 Manhwa and Webtoons</h3>
-            <p>Explore vertical-scrolling stories and comics.</p>
-          </article>
-          <article class="card">
-            <h3>💥 Comics</h3>
-            <p>Find comic strips and graphic novels.</p>
-          </article>
-          <article class="card">
-            <h3>📚 Novels and Stories</h3>
-            <p>Explore written stories and books.</p>
-          </article>
-        </div>
-      </section>
+      <div class="section-title"><h2>Explore Your Universe ✨</h2><a href="#discover" onclick="showPage('discover')">Explore all →</a></div>
+      <div class="cards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700" alt="Fantasy castle">
+          <div class="card-content"><h3>🏰 World Builder</h3><p>Create magical kingdoms, mysterious lands and incredible universes.</p></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=700" alt="Anime-inspired illustration">
+          <div class="card-content"><h3>🌸 Anime Universe</h3><p>Explore characters, animation ideas and imaginative adventures.</p></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=700" alt="Creative art supplies">
+          <div class="card-content"><h3>🎨 Creator Showcase</h3><p>Give your original creations a place to shine.</p></div>
+        </article>
+      </div>
 
-      <!-- MY CREATIONS -->
-      <section id="my-creations" class="page-section">
-        <h1 class="rainbow-heading">🎨 My Creations</h1>
-        <p>Your personal home for everything you create in INKVERSE.</p>
-        <div class="creative-studios-grid">
-          <article class="creative-studio-card">
-            <h2>📚 My Stories</h2>
-            <p>Organise novels, books, chapters and drafts.</p>
-          </article>
-          <article class="creative-studio-card">
-            <h2>📖 My Manga and Comics</h2>
-            <p>Organise manga, manhwa, webtoons and comic projects.</p>
-          </article>
-          <article class="creative-studio-card">
-            <h2>🎬 My Animations</h2>
-            <p>Keep anime episodes, films and animations together.</p>
-          </article>
-          <article class="creative-studio-card">
-            <h2>🌍 My Worlds</h2>
-            <p>Store universes, maps, kingdoms and locations.</p>
-          </article>
-          <article class="creative-studio-card">
-            <h2>🧑‍🎨 My Characters</h2>
-            <p>Organise character designs, profiles and relationships.</p>
-          </article>
-          <article class="creative-studio-card">
-            <h2>🎵 My Audio Projects</h2>
-            <p>Organise music, voice recordings and sound projects.</p>
-          </article>
-        </div>
-        <p class="planned-label">Your project library is being developed.</p>
-      </section>
+      <div class="section-title"><h2>Your Creative Studios 🖋️</h2></div>
+      <div class="studio-grid">
+        <button class="studio" onclick="showPage('manga-studio')"><span>📚</span>Manga Studio</button>
+        <button class="studio" onclick="showPage('anime-studio')"><span>🎬</span>Anime Studio</button>
+        <button class="studio" onclick="showPage('webtoon-studio')"><span>📱</span>Webtoon Studio</button>
+        <button class="studio" onclick="showPage('story-studio')"><span>✍️</span>Story Writing</button>
+        <button class="studio" onclick="showPage('world-builder')"><span>🏰</span>World Builder</button>
+        <button class="studio" onclick="showPage('characters')"><span>🌟</span>Characters</button>
+        <button class="studio" onclick="showPage('ai-studio')"><span>✨</span>INKWAVE AI</button>
+        <button class="studio" onclick="showPage('upload-centre')"><span>📤</span>Upload Artwork</button>
+      </div>
 
-      <!-- UPLOAD CENTRE -->
-      <section id="upload-centre" class="page-section">
-        <h1 class="rainbow-heading">📤 INKVERSE Upload Centre</h1>
-        <p>Bring your own creations into your creative universe!</p>
+      <div class="bottom-banner">
+        <h3>🌈 Every creator belongs in INKVERSE.</h3>
+        <p>Your ideas matter. Your stories matter. Let your imagination shine!</p>
+      </div>
+    </section>
 
-        <div class="upload-box">
-          <h2>Upload Your Files</h2>
-          <input
-            type="file"
-            id="creative-file-upload"
-            multiple
-            accept="image/*,audio/*,video/*,.pdf"
-          >
-          <p>Upload artwork, characters, backgrounds, pages, covers, audio and videos.</p>
-          <button type="button" onclick="uploadCreativeFiles()">Upload Files</button>
-        </div>
-
-        <h2>My Uploaded Creations</h2>
-        <div id="uploaded-creative-files">
-          <p>Your uploaded creations will appear here.</p>
-        </div>
-        <p><small>Uploads are currently stored in this browser on this device.</small></p>
-      </section>
-
-      <!-- CREATIVE STUDIOS -->
-      <section id="creative-studios" class="page-section">
-        <h1 class="rainbow-heading">🎨 Creative Studios</h1>
-        <p>Your imagination. Your tools. Your universe.</p>
-
-        <div class="creative-studios-grid">
-          <article class="creative-studio-card">
-            <h2>✏️ Drawing and Art Studio</h2>
-            <p>Draw, paint, sketch and create artwork.</p>
-            <button type="button" onclick="openCreativeStudio('drawing')">Open Studio</button>
-          </article>
-          <article class="creative-studio-card">
-            <h2>📖 Manga Studio</h2>
-            <p>Create manga pages, chapters and volumes.</p>
-            <button type="button" onclick="openCreativeStudio('manga')">Open Studio</button>
-          </article>
-          <article class="creative-studio-card">
-            <h2>🌸 Manhwa and Webtoon Studio</h2>
-            <p>Create vertical-scrolling comics.</p>
-            <button type="button" onclick="openCreativeStudio('webtoon')">Open Studio</button>
-          </article>
-          <article class="creative-studio-card">
-            <h2>📚 Novel and Book Studio</h2>
-            <p>Write novels and interactive stories.</p>
-            <button type="button" onclick="openCreativeStudio('novel')">Open Studio</button>
-          </article>
-          <article class="creative-studio-card">
-            <h2>💥 Comic Studio</h2>
-            <p>Make comic strips and graphic novels.</p>
-            <button type="button" onclick="openCreativeStudio('comic')">Open Studio</button>
-          </article>
-          <article class="creative-studio-card">
-            <h2>🧑‍🎨 Character Design Studio</h2>
-            <p>Design characters and outfits.</p>
-            <button type="button" onclick="openCreativeStudio('characters')">Open Studio</button>
-          </article>
-          <article class="creative-studio-card">
-            <h2>🎬 Anime and Animation Studio</h2>
-            <p>Create animated scenes and episodes.</p>
-            <button type="button" onclick="openCreativeStudio('animation')">Open Studio</button>
-          </article>
-          <article class="creative-studio-card">
-            <h2>🎥 Film and Video Studio</h2>
-            <p>Make films and video productions.</p>
-            <button type="button" onclick="openCreativeStudio('video')">Open Studio</button>
-          </article>
-          <article class="creative-studio-card">
-            <h2>🎵 Music and Sound Studio</h2>
-            <p>Create music and sound effects.</p>
-            <button type="button" onclick="openCreativeStudio('music')">Open Studio</button>
-          </article>
-          <article class="creative-studio-card">
-            <h2>🎙️ Voice Acting Studio</h2>
-            <p>Create dialogue and voice recordings.</p>
-            <button type="button" onclick="openCreativeStudio('voice')">Open Studio</button>
-          </article>
-          <article class="creative-studio-card">
-            <h2>🌍 World Building Studio</h2>
-            <p>Build kingdoms and fictional universes.</p>
-            <button type="button" onclick="openCreativeStudio('worlds')">Open Studio</button>
-          </article>
-          <article class="creative-studio-card">
-            <h2>🎮 Game Creation Studio</h2>
-            <p>Design games and game worlds.</p>
-            <button type="button" onclick="openCreativeStudio('games')">Open Studio</button>
-          </article>
-          <article class="creative-studio-card">
-            <h2>📝 Poetry and Writing Studio</h2>
-            <p>Write poems and creative pieces.</p>
-            <button type="button" onclick="openCreativeStudio('poetry')">Open Studio</button>
-          </article>
-          <article class="creative-studio-card">
-            <h2>🎞️ Storyboarding Studio</h2>
-            <p>Plan scenes and camera movements.</p>
-            <button type="button" onclick="openCreativeStudio('storyboard')">Open Studio</button>
-          </article>
-          <article class="creative-studio-card">
-            <h2>🧊 3D Art Studio</h2>
-            <p>Explore 3D characters and environments.</p>
-            <button type="button" onclick="openCreativeStudio('3d')">Open Studio</button>
-          </article>
-        </div>
-      </section>
-
-      <!-- STORY MEMORY -->
-      <section id="story-memory-manager" class="page-section">
-        <h2 class="section-title">🧠 Story Memory</h2>
-        <p>Keep important details about your stories, characters and worlds.</p>
-
-        <label for="memory-category">Choose a category:</label>
-        <select id="memory-category">
-          <option value="All">All Notes</option>
-          <option value="General">General</option>
-          <option value="Characters">Characters</option>
-          <option value="Worlds">Worlds</option>
-          <option value="Plot">Plot</option>
-          <option value="Relationships">Relationships</option>
-          <option value="Chapters">Chapters</option>
-        </select>
-
-        <div id="memory-notes"></div>
-        <button type="button" onclick="showMemoryNotes()">View Notes</button>
-        <button type="button" onclick="deleteAllMemoryNotes()">Delete All Notes</button>
-      </section>
-
-      <!-- MANGA STUDIO -->
-      <section id="manga-studio" class="page-section">
-        <h2 class="section-title">📖 Manga Creation Studio</h2>
-        <p>Create manga from your first idea to a complete volume.</p>
-        <div class="cards">
-          <article class="card"><h3>🖼️ Artwork and Backgrounds</h3><p>Use your own uploaded artwork and backgrounds.</p></article>
-          <article class="card"><h3>📄 Manga Pages</h3><p>Arrange panels, speech bubbles and sound effects.</p></article>
-          <article class="card"><h3>🧑‍🎨 Character Creator</h3><p>Develop character designs, outfits and expressions.</p></article>
-          <article class="card"><h3>📕 Covers and Volumes</h3><p>Design covers and organise manga chapters.</p></article>
-          <article class="card"><h3>🎞️ Storyboarding</h3><p>Plan each scene and panel before creating pages.</p></article>
-          <article class="card"><h3>✨ Creative Assistance</h3><p>Use INKWAVE to plan stories and manga scripts.</p></article>
-        </div>
-      </section>
-
-      <!-- WEBTOON -->
-      <section id="webtoon-studio" class="page-section">
-        <h2 class="section-title">🌸 Manhwa and Webtoon Studio</h2>
-        <div class="cards">
-          <article class="card"><h3>📱 Vertical Canvas</h3><p>Plan long-scrolling comic pages.</p></article>
-          <article class="card"><h3>🎨 Colour and Effects</h3><p>Plan colour, lighting and visual effects.</p></article>
-          <article class="card"><h3>📚 Episodes</h3><p>Organise your webtoon into episodes and seasons.</p></article>
-        </div>
-      </section>
-
-      <!-- ANIME -->
-      <section id="anime-studio" class="page-section">
-        <h2 class="section-title">🎬 Anime Studio</h2>
-        <div class="cards">
-          <article class="card"><h3>🎭 Character Animation</h3><p>Plan character movement and expressions.</p></article>
-          <article class="card"><h3>🎥 Scene Creator</h3><p>Arrange scenes, camera movements and transitions.</p></article>
-          <article class="card"><h3>🎙️ Voice and Dialogue</h3><p>Plan character voices and dialogue.</p></article>
-          <article class="card"><h3>📺 Episodes and Series</h3><p>Organise episodes, seasons and series.</p></article>
-        </div>
-      </section>
-
-      <!-- STORY WRITING -->
-      <section id="story-studio" class="page-section">
-        <h2 class="section-title">✍️ Story Writing Studio</h2>
-        <div class="cards">
-          <article class="card"><h3>📚 Novel Writer</h3><p>Write novels, books and series.</p></article>
-          <article class="card"><h3>📑 Chapter Planner</h3><p>Organise chapters and story arcs.</p></article>
-          <article class="card"><h3>💬 Dialogue Writer</h3><p>Develop character conversations.</p></article>
-          <article class="card"><h3>🔀 Interactive Stories</h3><p>Plan stories where reader choices change events.</p></article>
-        </div>
-      </section>
-
-      <!-- WORLD BUILDER -->
-      <section id="world-builder" class="page-section">
-        <h2 class="section-title">🌍 World Builder</h2>
-        <div class="cards">
-          <article class="card"><h3>🗺️ Maps</h3><p>Plan continents, kingdoms and locations.</p></article>
-          <article class="card"><h3>🏰 Kingdoms</h3><p>Create governments, cultures and histories.</p></article>
-          <article class="card"><h3>✨ Magic Systems</h3><p>Develop powers, rules and abilities.</p></article>
-          <article class="card"><h3>🪐 Planets</h3><p>Build planets, galaxies and fantasy universes.</p></article>
-          <article class="card"><h3>📜 World History</h3><p>Organise important events and timelines.</p></article>
-          <article class="card"><h3>🌦️ Environments</h3><p>Plan landscapes, weather and ecosystems.</p></article>
-        </div>
-      </section>
-
-      <!-- CHARACTERS -->
-      <section id="characters" class="page-section">
-        <h2 class="section-title">🧙 Character Universe</h2>
-        <div class="cards">
-          <article class="card"><h3>🧑 Character Profiles</h3><p>Record names, personalities and histories.</p></article>
-          <article class="card"><h3>👗 Outfits and Designs</h3><p>Organise appearances and costume ideas.</p></article>
-          <article class="card"><h3>🌳 Family Trees</h3><p>Plan families and character connections.</p></article>
-          <article class="card"><h3>💞 Relationships</h3><p>Map friendships, rivalries and relationships.</p></article>
-          <article class="card"><h3>⚡ Powers and Abilities</h3><p>Develop abilities and their rules.</p></article>
-          <article class="card"><h3>📖 Character Histories</h3><p>Organise backstories and character journeys.</p></article>
-        </div>
-      </section>
-
-      <!-- CHARACTER LIBRARY -->
-      <section id="character-library" class="page-section">
-        <h2 class="section-title">🧑‍🎨 Character Library</h2>
-        <p>A home for all your original characters.</p>
-        <div class="cards">
-          <article class="card"><h3>📇 Character Profiles</h3><p>Save names, personalities, abilities and backgrounds.</p></article>
-          <article class="card"><h3>💞 Relationships</h3><p>Record friendships, families, rivals and connections.</p></article>
-          <article class="card"><h3>🌳 Family Trees</h3><p>Organise character families and generations.</p></article>
-        </div>
-      </section>
-
-      <!-- PRODUCTION -->
-      <section id="production" class="page-section">
-        <h2 class="section-title">🎧 Production Studio</h2>
-        <div class="cards">
-          <article class="card"><h3>🎙️ Voice Acting</h3><p>Plan dialogue and voice performances.</p></article>
-          <article class="card"><h3>🔊 Sound Effects</h3><p>Organise sound effects for your scenes.</p></article>
-          <article class="card"><h3>🎵 Music Studio</h3><p>Plan music and audio for projects.</p></article>
-          <article class="card"><h3>🎞️ Video Editing</h3><p>Arrange scenes, captions and transitions.</p></article>
-          <article class="card"><h3>🎭 Virtual Actors</h3><p>Plan fictional actors, roles and performances.</p></article>
-          <article class="card"><h3>✨ Special Effects</h3><p>Plan lighting, weather and visual effects.</p></article>
-        </div>
-      </section>
-
-      <!-- MANGA TO VIDEO -->
-      <section id="manga-video-studio" class="page-section">
-        <h2 class="section-title">🎞️ Manga-to-Video Studio</h2>
-        <p>Explore ways to turn your manga and stories into animated productions.</p>
-        <div class="cards">
-          <article class="card"><h3>📖 Import a Story</h3><p>Plan how a story becomes a visual production.</p></article>
-          <article class="card"><h3>🎬 Scene Builder</h3><p>Arrange scenes and transitions.</p></article>
-          <article class="card"><h3>🎙️ Voice Acting</h3><p>Plan dialogue and voice performances.</p></article>
-          <article class="card"><h3>🎵 Sound and Music</h3><p>Organise soundtracks and effects.</p></article>
-          <article class="card"><h3>💬 Captions</h3><p>Plan subtitles and transcripts.</p></article>
-          <article class="card"><h3>🎨 Animation Styles</h3><p>Explore anime, cartoon, motion-comic and 3D styles.</p></article>
-        </div>
-      </section>
-
-      <!-- AI STUDIO -->
-      <section id="ai-studio" class="page-section">
-        <h2 class="section-title">✨ INKVERSE AI Studio</h2>
-        <p>Creative assistance for developing ideas and projects.</p>
-        <div class="cards">
-          <article class="card"><h3>✍️ AI Writing</h3><p>Explore story ideas, dialogue and chapter plans.</p></article>
-          <article class="card"><h3>🧙 AI Character Ideas</h3><p>Develop original character concepts.</p></article>
-          <article class="card"><h3>🌍 AI World Ideas</h3><p>Explore settings and fictional universes.</p></article>
-          <article class="card"><h3>🎨 AI Art Assistance</h3><p>Plan artwork and visual concepts.</p></article>
-          <article class="card"><h3>🎬 AI Production Help</h3><p>Plan scenes and animation concepts.</p></article>
-          <article class="card"><h3>🧠 Story Continuity</h3><p>Keep track of established story details.</p></article>
-        </div>
-        <p class="planned-label">Real AI connections will require a secure backend.</p>
-      </section>
-
-      <!-- STORY TIMELINE -->
-      <section id="story-timeline" class="page-section">
-        <h2 class="section-title">⏳ Story Timeline</h2>
-        <p>Keep your story events organised and in order.</p>
-        <div class="card">
-          <h3>📅 Your Story's History</h3>
-          <p>Plan important events, character ages, chapters and timelines.</p>
-        </div>
-      </section>
-
-      <!-- COVER DESIGNER -->
-      <section id="cover-designer" class="page-section">
-        <h2 class="section-title">🖼️ Cover Designer</h2>
-        <p>Design covers for novels, manga, comics and creative projects.</p>
-        <div class="card">
-          <h3>✨ Create a Cover</h3>
-          <p>Use your own artwork, uploaded images, titles and designs.</p>
-        </div>
-      </section>
-
-      <!-- CHAPTER PREVIEW -->
-      <section id="chapter-preview" class="page-section">
-        <h2 class="section-title">📖 Chapter Preview</h2>
-        <p>Preview your work before publishing it.</p>
-        <div class="card">
-          <h3>👀 Preview Your Project</h3>
-          <p>Review chapters, pages, layouts and reading order.</p>
-        </div>
-      </section>
-
-      <!-- STORY BACKUP -->
-      <section id="story-backup" class="page-section">
-        <h2 class="section-title">💾 Story Backup</h2>
-        <p>Keep copies of your creative work and project versions.</p>
-        <div class="card">
-          <h3>📦 Project Backups</h3>
-          <p>Organise saved versions and recovery copies of your work.</p>
-        </div>
-      </section>
-
-      <!-- CREATOR STATISTICS -->
-      <section id="creator-statistics" class="page-section">
-        <h2 class="section-title">📊 Creator Statistics</h2>
-        <p>See how your creative projects are progressing.</p>
-        <div class="cards">
-          <article class="card"><h3>✍️ Writing Progress</h3><p>Track chapters and writing milestones.</p></article>
-          <article class="card"><h3>🎨 Creation Progress</h3><p>Keep track of your projects and achievements.</p></article>
-          <article class="card"><h3>🏆 Achievements</h3><p>Collect badges and celebrate creative milestones.</p></article>
-        </div>
-      </section>
-
-      <!-- COMMUNITY -->
-      <section id="community" class="page-section">
-        <h2 class="section-title">💜 INKVERSE Community</h2>
-        <div class="cards">
-          <article class="card"><h3>🌟 Creator Showcase</h3><p>Discover creator projects and achievements.</p></article>
-          <article class="card"><h3>💬 Community Discussions</h3><p>Join moderated creative discussions.</p></article>
-          <article class="card"><h3>🎨 Creator Portfolios</h3><p>Explore public creator portfolios.</p></article>
-          <article class="card"><h3>🤝 Collaboration</h3><p>Find suitable, moderated creative collaboration spaces.</p></article>
-        </div>
-      </section>
-
-      <!-- CLUBS -->
-      <section id="clubs" class="page-section">
-        <h2 class="section-title">👥 Clubs and Groups</h2>
-        <div class="cards">
-          <article class="card"><h3>🔎 Discover Clubs</h3><p>Explore approved creative clubs.</p></article>
-          <article class="card"><h3>➕ Club Applications</h3><p>Submit a club idea for review.</p></article>
-          <article class="card"><h3>💬 Group Discussions</h3><p>Take part in moderated group activities.</p></article>
-          <article class="card"><h3>🎨 Project Groups</h3><p>Organise creative group projects.</p></article>
-        </div>
-        <p>Community spaces will need age-appropriate safeguards and moderation.</p>
-      </section>
-
-      <!-- TEAM WORKSPACE -->
-      <section id="team-workspace" class="page-section">
-        <h2 class="section-title">🤝 Team Workspace</h2>
-        <p>Plan creative projects with other creators in suitable, moderated collaboration spaces.</p>
-        <div class="cards">
-          <article class="card"><h3>📁 Shared Projects</h3><p>Organise project plans and shared resources.</p></article>
-          <article class="card"><h3>📝 Team Notes</h3><p>Keep track of ideas and project decisions.</p></article>
-          <article class="card"><h3>🎭 Team Roles</h3><p>Plan writing, art, editing and production roles.</p></article>
-          <article class="card"><h3>📅 Project Planner</h3><p>Organise project tasks and milestones.</p></article>
-          <article class="card"><h3>💬 Team Chat</h3><p>Plan moderated team communication.</p></article>
-          <article class="card"><h3>📜 Version History</h3><p>Keep track of project changes and versions.</p></article>
-        </div>
-      </section>
-
-      <!-- COMPETITIONS -->
-      <section id="competitions" class="page-section">
-        <h2 class="section-title">🏆 Competitions and Leaderboards</h2>
-        <div class="cards">
-          <article class="card"><h3>📖 Story Challenges</h3><p>Take part in writing challenges.</p></article>
-          <article class="card"><h3>🎨 Art Challenges</h3><p>Explore themed artwork competitions.</p></article>
-          <article class="card"><h3>🧙 Character Challenges</h3><p>Create characters around special themes.</p></article>
-          <article class="card"><h3>🌍 World-Building Challenges</h3><p>Build worlds around creative prompts.</p></article>
-          <article class="card"><h3>🏅 Awards</h3><p>Celebrate creativity and participation.</p></article>
-          <article class="card"><h3>📊 Leaderboards</h3><p>Explore competition results and achievements.</p></article>
-        </div>
-      </section>
-
-      <!-- ACADEMY -->
-      <section id="academy" class="page-section">
-        <h2 class="section-title">🎓 Creator Academy</h2>
-        <div class="cards">
-          <article class="card"><h3>✏️ Drawing Lessons</h3><p>Learn drawing and visual design.</p></article>
-          <article class="card"><h3>📚 Writing Lessons</h3><p>Explore storytelling and writing skills.</p></article>
-          <article class="card"><h3>🎬 Animation Lessons</h3><p>Learn animation and scene planning.</p></article>
-          <article class="card"><h3>🎧 Audio Lessons</h3><p>Explore sound and voice production.</p></article>
-        </div>
-      </section>
-
-      <!-- EVENTS -->
-      <section id="events" class="page-section">
-        <h2 class="section-title">🎉 Events and Celebrations</h2>
-        <p>INKVERSE will celebrate holidays, creative events and special occasions around the world.</p>
-        <div class="cards">
-          <article class="card"><h3>🎄 Seasonal Celebrations</h3><p>Christmas, New Year, Halloween and other seasonal themes.</p></article>
-          <article class="card"><h3>🌙 Cultural Celebrations</h3><p>Explore celebrations from different cultures respectfully.</p></article>
-          <article class="card"><h3>📚 Creative Days</h3><p>World Book Day, World Art Day and other creative occasions.</p></article>
-          <article class="card"><h3>🎊 INKVERSE Events</h3><p>Creator showcases, activities and special celebrations.</p></article>
-        </div>
-      </section>
-
-      <!-- CREATOR SHOP -->
-      <section id="creator-shop" class="page-section">
-        <h2 class="section-title">🛍️ Creator Shop</h2>
-        <p>A planned place to showcase creator-made digital designs and creative resources.</p>
-        <div class="cards">
-          <article class="card"><h3>🎨 Artwork Showcase</h3><p>Display creator-made artwork and designs.</p></article>
-          <article class="card"><h3>📚 Digital Publications</h3><p>Showcase creator books and publications.</p></article>
-          <article class="card"><h3>🧩 Creative Resources</h3><p>Organise templates and reusable resources.</p></article>
-          <article class="card"><h3>🌟 Creator Collections</h3><p>Discover collections from creators.</p></article>
-        </div>
-      </section>
-
-      <!-- LUCKY TECH LAB -->
-      <section id="lucky-tech-lab" class="page-section">
-        <h2 class="section-title">🍀 Lucky Tech Lab</h2>
-        <p>An experimental creative technology space.</p>
-        <div class="cards">
-          <article class="card"><h3>💡 Experimental Ideas</h3><p>Explore unusual creative tools and concepts.</p></article>
-          <article class="card"><h3>🧪 Creative Experiments</h3><p>Try new ways to combine art, stories and technology.</p></article>
-          <article class="card"><h3>🚀 Future Features</h3><p>Discover ideas being planned for INKVERSE.</p></article>
-        </div>
-      </section>
-
-      <!-- COLLECTIBLES -->
-      <section id="collectibles" class="page-section">
-        <h2 class="section-title">🎖️ Collectibles and Achievements</h2>
-        <div class="cards">
-          <article class="card"><h3>🏅 Badges</h3><p>Celebrate creative milestones.</p></article>
-          <article class="card"><h3>🃏 Digital Cards</h3><p>Collect themed digital cards.</p></article>
-          <article class="card"><h3>🌟 Profile Decorations</h3><p>Personalise creator profiles.</p></article>
-          <article class="card"><h3>🎉 Event Rewards</h3><p>Celebrate participation in special events.</p></article>
-        </div>
-      </section>
-
-      <!-- AUDIO LIBRARY -->
-      <section id="audio-library" class="page-section">
-        <h2 class="section-title">🎧 Audio Library</h2>
-        <div class="cards">
-          <article class="card"><h3>📚 Audiobooks</h3><p>Explore narrated stories.</p></article>
-          <article class="card"><h3>🎭 Audio Dramas</h3><p>Discover dramatic audio storytelling.</p></article>
-          <article class="card"><h3>🎙️ Voice Projects</h3><p>Organise voice recordings and dialogue projects.</p></article>
-          <article class="card"><h3>🎵 Sound Library</h3><p>Organise music and sound resources.</p></article>
-        </div>
-      </section>
-
-      <!-- ACCESSIBILITY STUDIO -->
-      <section id="accessibility-studio" class="page-section">
-        <h2 class="section-title">💜 Accessibility Studio</h2>
-        <p>Creative tools and support for different access needs.</p>
-        <p><strong>Accessibility features are intended to remain free for everyone.</strong></p>
-        <div class="cards">
-          <article class="card"><h3>🗣️ Speech Support</h3><p>Voice typing and speech-to-text tools.</p></article>
-          <article class="card"><h3>👁️ Visual Support</h3><p>Magnification, contrast and image descriptions.</p></article>
-          <article class="card"><h3>👂 Audio Support</h3><p>Captions, transcripts and audio descriptions.</p></article>
-          <article class="card"><h3>⌨️ Alternative Input</h3><p>Keyboard and switch-device support.</p></article>
-          <article class="card"><h3>📖 Reading Support</h3><p>Reading rulers, spacing and simplified text.</p></article>
-          <article class="card"><h3>🌿 Calm Experiences</h3><p>Reduced motion and adjustable visual effects.</p></article>
-        </div>
-      </section>
-
-      <!-- INKWAVE -->
-      <section id="inkwave" class="page-section">
-        <div class="inkwave-intro">
-          <p>🌊 THE CREATIVE INTELLIGENCE OF INKVERSE</p>
-          <h2>INKWAVE</h2>
-          <h3>Let imagination flow.</h3>
-          <p>Your creative companion for stories, manga, characters, worlds and animation.</p>
-        </div>
-
-        <h2 class="section-title">✨ Your Creative Companion</h2>
-
-        <div class="inkwave-grid">
-          <article class="inkwave-tool"><h3>📖 Story Creator</h3><p>Create original stories.</p><button type="button" onclick="selectInkWaveTask('story')">Create a story</button></article>
-          <article class="inkwave-tool"><h3>➡️ Story Continuation</h3><p>Continue your story.</p><button type="button" onclick="selectInkWaveTask('continue')">Continue my story</button></article>
-          <article class="inkwave-tool"><h3>📚 Chapter Expander</h3><p>Develop chapter plans.</p><button type="button" onclick="selectInkWaveTask('expand')">Expand a chapter</button></article>
-          <article class="inkwave-tool"><h3>🧙 Character Creator</h3><p>Develop heroes and villains.</p><button type="button" onclick="selectInkWaveTask('character')">Create a character</button></article>
-          <article class="inkwave-tool"><h3>💞 Relationships</h3><p>Develop character connections.</p><button type="button" onclick="selectInkWaveTask('relationships')">Build relationships</button></article>
-          <article class="inkwave-tool"><h3>📜 Backstories</h3><p>Explore character histories.</p><button type="button" onclick="selectInkWaveTask('backstory')">Create a backstory</button></article>
-          <article class="inkwave-tool"><h3>🌍 World Builder</h3><p>Build fictional universes.</p><button type="button" onclick="selectInkWaveTask('world')">Build a world</button></article>
-          <article class="inkwave-tool"><h3>🎨 Manga Scriptwriter</h3><p>Turn ideas into manga scripts.</p><button type="button" onclick="selectInkWaveTask('manga')">Write a manga script</button></article>
-          <article class="inkwave-tool"><h3>🎬 Anime Episode Creator</h3><p>Plan episodes and scenes.</p><button type="button" onclick="selectInkWaveTask('anime')">Create an episode</button></article>
-          <article class="inkwave-tool"><h3>💬 Dialogue Creator</h3><p>Write character conversations.</p><button type="button" onclick="selectInkWaveTask('dialogue')">Create dialogue</button></article>
-          <article class="inkwave-tool"><h3>⚡ Plot Twist Generator</h3><p>Discover surprising story turns.</p><button type="button" onclick="selectInkWaveTask('plot')">Create a plot twist</button></article>
-          <article class="inkwave-tool"><h3>✨ Writing Improver</h3><p>Develop your writing.</p><button type="button" onclick="selectInkWaveTask('improve')">Improve my writing</button></article>
-          <article class="inkwave-tool"><h3>🧠 Story Memory</h3><p>Organise story details.</p><button type="button" onclick="selectInkWaveTask('memory')">Build story notes</button></article>
-          <article class="inkwave-tool"><h3>💡 Idea Generator</h3><p>Explore new creative ideas.</p><button type="button" onclick="selectInkWaveTask('idea')">Find an idea</button></article>
-        </div>
-
-        <div class="inkwave-workspace">
-          <h2>🌊 Chat with INKWAVE</h2>
-
-          <div id="inkwave-chat" class="inkwave-chat" role="log" aria-live="polite">
-            <div class="inkwave-message assistant-message">
-              <strong>🌊 INKWAVE</strong>
-              <p>Hello, Creator! What shall we imagine today?</p>
-            </div>
-          </div>
-
-          <label for="inkwave-task">Creative tool</label>
-          <select id="inkwave-task">
-            <option value="story">Story or novel</option>
-            <option value="continue">Story continuation</option>
-            <option value="expand">Chapter expander</option>
-            <option value="chapter">Story chapter</option>
-            <option value="character">Character creator</option>
-            <option value="villain">Villain creator</option>
-            <option value="relationships">Character relationships</option>
-            <option value="backstory">Character backstories</option>
-            <option value="world">World builder</option>
-            <option value="manga">Manga scriptwriter</option>
-            <option value="anime">Anime episode creator</option>
-            <option value="dialogue">Dialogue creator</option>
-            <option value="plot">Plot twist generator</option>
-            <option value="improve">Writing improver</option>
-            <option value="memory">Story memory</option>
-            <option value="idea">Idea generator</option>
-          </select>
-
-          <label for="inkwave-genre">Genre</label>
-          <select id="inkwave-genre">
-            <option>Fantasy</option>
-            <option>Adventure</option>
-            <option>Comedy</option>
-            <option>Romance</option>
-            <option>Mystery</option>
-            <option>Supernatural</option>
-            <option>Action</option>
-            <option>Science fiction</option>
-            <option>Slice of life</option>
-            <option>Mixed genres</option>
-          </select>
-
-          <label for="inkwave-prompt">Your message</label>
-          <textarea id="inkwave-prompt" placeholder="Tell INKWAVE what you want to create..."></textarea>
-
-          <div class="inkwave-chat-actions">
-            <button type="button" id="inkwave-create">✨ Send message</button>
-            <button type="button" id="inkwave-clear">🗑️ Clear conversation</button>
-          </div>
-
-          <div id="inkwave-response" class="inkwave-response" aria-live="polite">
-            Your creative conversation will appear above.
-          </div>
-
-          <p><small>INKWAVE currently uses built-in creative templates. A real AI connection will require a secure backend.</small></p>
-        </div>
-      </section>
-
-      <!-- FOUNDER -->
-      <section id="founder" class="page-section">
-        <h2 class="section-title">👑 Founder Centre</h2>
-        <div class="cards">
-          <article class="card"><h3>📋 Club Applications</h3><p>Review requests to create new clubs.</p></article>
-          <article class="card"><h3>📢 Announcements</h3><p>Plan platform announcements.</p></article>
-          <article class="card"><h3>🎉 Events Management</h3><p>Organise special platform events.</p></article>
-          <article class="card"><h3>🛡️ Community Oversight</h3><p>Plan moderation and community safety.</p></article>
-          <article class="card"><h3>🌟 Founder Profile</h3><p>Showcase the platform founder identity.</p></article>
-          <article class="card"><h3>🎨 Founder Tools</h3><p>Organise platform management tools.</p></article>
-        </div>
-        <p>Founder permissions must be protected by secure account controls when the backend is built.</p>
-      </section>
-
-      <!-- ACCESSIBILITY CENTRE -->
-      <section id="accessibility" class="page-section accessibility">
-        <h2 class="section-title">♿ Accessibility Centre</h2>
-        <h3>Everyone deserves to create, read and belong.</h3>
-        <p>Accessibility features are intended to remain free.</p>
-
-        <div class="cards">
-          <article class="card">
-            <h3>🔊 Read Aloud</h3>
-            <button type="button" onclick="readPage()">Read this page</button>
-            <button type="button" onclick="stopReading()">Stop reading</button>
-          </article>
-          <article class="card">
-            <h3>🔎 Text Size</h3>
-            <button type="button" onclick="changeTextSize(2)">Make text bigger</button>
-            <button type="button" onclick="changeTextSize(-2)">Make text smaller</button>
-          </article>
-          <article class="card">
-            <h3>🌓 High Contrast</h3>
-            <button type="button" onclick="toggleGlobalAccessibility('highContrast')">Toggle contrast</button>
-          </article>
-          <article class="card">
-            <h3>🌿 Calm Mode</h3>
-            <button type="button" onclick="toggleGlobalAccessibility('calmMode')">Toggle calm mode</button>
-          </article>
-          <article class="card">
-            <h3>📖 Reading Support</h3>
-            <button type="button" onclick="toggleGlobalAccessibility('dyslexiaMode')">Toggle reading support</button>
-          </article>
-          <article class="card">
-            <h3>🔠 Larger Text</h3>
-            <button type="button" onclick="toggleGlobalAccessibility('largeText')">Toggle larger text</button>
-          </article>
-        </div>
-
-        <h3>More accessibility features planned</h3>
-        <ul>
-          <li>Screen-reader-friendly navigation and image descriptions.</li>
-          <li>Captions and transcripts for audio and video.</li>
-          <li>Voice typing and speech-to-text.</li>
-          <li>Keyboard and alternative-device navigation.</li>
-          <li>Visual notifications and communication alternatives.</li>
-          <li>Translation and reading assistance.</li>
-          <li>Accessible creation tools throughout INKVERSE.</li>
-        </ul>
-      </section>
-
-      <!-- SETTINGS -->
-      <section id="settings" class="page-section">
-        <h2 class="section-title">⚙️ Settings</h2>
-        <div class="cards">
-          <article class="card"><h3>👤 Profile</h3><p>Display name, username and profile preferences.</p></article>
-          <article class="card"><h3>🔒 Privacy</h3><p>Privacy and account protection settings.</p></article>
-          <article class="card"><h3>♿ Accessibility</h3><p>Manage accessibility preferences.</p></article>
-          <article class="card"><h3>🎨 Appearance</h3><p>Explore themes and display preferences.</p></article>
-          <article class="card"><h3>🔔 Notifications</h3><p>Plan notification preferences.</p></article>
-          <article class="card"><h3>🌍 Language</h3><p>Language and regional preferences.</p></article>
-        </div>
-      </section>
-
-      <!-- FINAL -->
-      <section id="final-section" class="page-section">
-        <h2 class="section-title">🌈 Your Universe Starts Here</h2>
-        <div class="card">
-          <p>Make something original. Share your imagination. Discover stories. Find your creative space.</p>
-          <button type="button" onclick="showSignup()">Join INKVERSE</button>
-        </div>
-      </section>
-
-    </main>
-
-    <footer>
-      <h3>🌈 INKVERSE</h3>
-      <p>Your World. Your Story. Your Universe.</p>
-      <p>Where Imagination Becomes Infinite, and Every Creator Belongs.</p>
-      <p>© INKVERSE — A universe for creativity.</p>
-    </footer>
-
-  </div>
+    <section class="page-section" id="discover"><h1>Discover ✨</h1><p>Explore stories, artwork, characters and new creative worlds.</p></section>
+    <section class="page-section" id="library"><h1>📚 Manga Library</h1><p>Your reading universe is waiting to be filled.</p></section>
+    <section class="page-section" id="my-creations"><h1>🎨 My Creations</h1><p>Your stories, artwork, manga and projects will appear here.</p></section>
+    <section class="page-section" id="upload-centre"><h1>📤 Upload Centre</h1><p>Choose artwork and creative files from your device.</p><input type="file" id="creative-file-upload" multiple accept="image/*,audio/*,video/*,.pdf"><div id="upload-preview"></div></section>
+    <section class="page-section" id="manga-studio"><h1>🖋️ Manga Studio</h1><p>Bring your manga ideas to life.</p></section>
+    <section class="page-section" id="anime-studio"><h1>🎬 Anime Studio</h1><p>Plan your own animated adventures.</p></section>
+    <section class="page-section" id="webtoon-studio"><h1>📱 Webtoon Studio</h1><p>Create vertical stories and comics.</p></section>
+    <section class="page-section" id="story-studio"><h1>✍️ Story Writing</h1><p>Write your next unforgettable story.</p></section>
+    <section class="page-section" id="world-builder"><h1>🏰 World Builder</h1><p>Design kingdoms, maps and fantasy worlds.</p></section>
+    <section class="page-section" id="characters"><h1>🌟 Characters</h1><p>Create and organise your original characters.</p></section>
+    <section class="page-section" id="community"><h1>💬 Community</h1><p>A place for creative ideas and inspiration.</p></section>
+    <section class="page-section" id="clubs"><h1>🫶 Clubs & Groups</h1><p>Find people who enjoy creating similar things.</p></section>
+    <section class="page-section" id="competitions"><h1>🏆 Competitions</h1><p>Creative challenges and showcases.</p></section>
+    <section class="page-section" id="events"><h1>🎉 Events</h1><p>Celebrate creativity throughout the year.</p></section>
+    <section class="page-section" id="story-memory-manager"><h1>🧠 Story Memory</h1><p>Keep track of your characters, worlds and plots.</p><label for="memory-category">Category</label><select id="memory-category"><option>General</option><option>Characters</option><option>Worlds</option><option>Plot</option><option>Relationships</option><option>Chapters</option></select><textarea id="memory-note" placeholder="Write a story note..." rows="5"></textarea><button class="primary-button" onclick="saveStoryNote()">Save Note</button><div id="memory-notes"></div></section>
+    <section class="page-section" id="ai-studio"><h1>✨ INKWAVE AI</h1><p>Let imagination flow. Brainstorm story ideas and characters.</p><textarea id="inkwave-prompt" rows="4" placeholder="Tell INKWAVE what you are creating..."></textarea><button class="primary-button" onclick="alert('INKWAVE AI needs a connected AI service before it can generate replies.')">Create with INKWAVE</button></section>
+    <section class="page-section" id="accessibility-centre"><h1>♿ Accessibility Centre</h1><p>Explore reading, display and navigation preferences.</p><button onclick="document.body.style.fontSize='18px'">Larger text</button><button onclick="document.body.classList.toggle('high-contrast')">Toggle contrast</button></section>
+    <section class="page-section" id="settings"><h1>⚙️ Settings</h1><p>Personalise your INKVERSE experience.</p></section>
+  </main>
 </div>
 
-<!-- SIGNUP DIALOG -->
-<dialog id="signup-dialog">
-  <h2>🌈 Join INKVERSE</h2>
+<script>
+  function showPage(pageId, link) {
+    document.querySelectorAll('.page-section').forEach(section => {
+      section.classList.remove('active');
+    });
+    const page = document.getElementById(pageId);
+    if (page) page.classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(item => item.classList.remove('active'));
+    if (link) link.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
 
-  <form id="signup-form">
-    <label for="display-name">Display name</label>
-    <input id="display-name" name="displayName" type="text" maxlength="40" required>
+  function saveStoryNote() {
+    const category = document.getElementById('memory-category').value;
+    const note = document.getElementById('memory-note').value.trim();
+    if (!note) {
+      alert('Write a note first!');
+      return;
+    }
+    const saved = JSON.parse(localStorage.getItem('inkverseStoryNotes') || '[]');
+    saved.push({category, note});
+    localStorage.setItem('inkverseStoryNotes', JSON.stringify(saved));
+    document.getElementById('memory-note').value = '';
+    displayStoryNotes();
+  }
 
-    <label for="username">Username</label>
-    <input id="username" name="username" type="text" maxlength="30" required>
+  function displayStoryNotes() {
+    const saved = JSON.parse(localStorage.getItem('inkverseStoryNotes') || '[]');
+    const container = document.getElementById('memory-notes');
+    if (!container) return;
+    container.innerHTML = saved.map(item =>
+      '<article class="card-content"><strong>' +
+      escapeNote(item.category) + '</strong><p>' +
+      escapeNote(item.note) + '</p></article>'
+    ).join('');
+  }
 
-    <label for="birthday">Date of birth</label>
-    <input id="birthday" name="birthday" type="date" required>
+  function escapeNote(value) {
+    const element = document.createElement('span');
+    element.textContent = value;
+    return element.innerHTML;
+  }
 
-    <p id="signup-message" aria-live="polite"></p>
+  displayStoryNotes();
 
-    <button type="submit">Create account</button>
-    <button type="button" onclick="closeDialogs()">Close</button>
-  </form>
-
-  <p><small>This is currently a demonstration form, not a real account system.</small></p>
-</dialog>
-
-<!-- LOGIN DIALOG -->
-<dialog id="login-dialog">
-  <h2>Welcome back!</h2>
-  <p>The secure sign-in system will be added when the account backend is built.</p>
-  <button type="button" onclick="closeDialogs()">Close</button>
-</dialog>
-
-<script src="memory.js"></script>
-<script src="script.js"></script>
-
+  const uploadInput = document.getElementById('creative-file-upload');
+  if (uploadInput) {
+    uploadInput.addEventListener('change', function() {
+      const preview = document.getElementById('upload-preview');
+      preview.innerHTML = '';
+      Array.from(this.files).forEach(file => {
+        const item = document.createElement('p');
+        item.textContent = '📎 ' + file.name;
+        preview.appendChild(item);
+      });
+    });
+  }
+</script>
 </body>
 </html>
