@@ -142,8 +142,27 @@ button,.nav-link,.studio,.card{transition:transform .18s ease,box-shadow .18s ea
 .a11y-bigger-icons .studio span{font-size:38px!important}
 .a11y-soft-pastels .panel,.a11y-soft-pastels .card{background:#fff9fc!important}
 .a11y-compact-nav .nav-link{padding:6px 8px}
+
+/* WORLD BUILDER */
+.world-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:15px}
+.world-map-wrap{background:linear-gradient(135deg,#e9f8ff,#f4efff);border:1px solid var(--line);border-radius:17px;padding:14px;overflow:hidden}
+.world-map{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;touch-action:manipulation}
+.map-cell{aspect-ratio:1;border:1px solid #ffffffa8;border-radius:5px;background:#d9edce;display:grid;place-items:center;font-size:clamp(13px,2vw,25px);padding:0;min-width:0}
+.map-cell:hover{outline:2px solid #a17be8;z-index:1}
+.map-cell:focus-visible{outline:3px solid #8058bd}
+.map-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.map-tool{background:white;border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-size:12px;font-weight:900;color:var(--ink)}
+.map-tool span{display:block;font-size:23px;margin-bottom:3px}
+.map-tool.selected{background:#f2eaff;border:2px solid #ad8af0;color:#7755ad}
+.world-locations{display:grid;gap:8px}
+.location-item{padding:11px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.location-item p{margin:4px 0;color:var(--muted);font-size:13px;white-space:pre-wrap}
+.world-saved-map{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;max-width:230px;margin:12px 0}
+.world-saved-map span{aspect-ratio:1;background:#d9edce;border-radius:3px;display:grid;place-items:center;font-size:12px}
+.world-saved-map span:empty{background:#d9edce}
 @media(max-width:1050px){.sidebar{width:220px}.grid{grid-template-columns:repeat(2,1fr)}.stats,.studio-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:720px){.app{display:block}.sidebar{position:relative;width:100%;height:auto;padding:14px}.sidebar nav{display:flex;overflow:auto;gap:4px}.nav-heading{display:none}.nav-link{white-space:nowrap}.profile{display:none}.main{padding:15px}.welcome{padding:20px}.hero-art{width:35%;min-width:100px;height:140px}.grid,.item-list{grid-template-columns:1fr}.topbar{flex-wrap:wrap}.search{width:100%}.form-grid,.home-tools{grid-template-columns:1fr}}
+@media(max-width:800px){.world-layout{grid-template-columns:1fr}}
+@media(max-width:720px){.app{display:block}.sidebar{position:relative;width:100%;height:auto;padding:14px}.sidebar nav{display:flex;overflow:auto;gap:4px}.nav-heading{display:none}.nav-link{white-space:nowrap}.profile{display:none}.main{padding:15px}.welcome{padding:20px}.hero-art{width:35%;min-width:100px;height:140px}.grid,.item-list{grid-template-columns:1fr}.topbar{flex-wrap:wrap}.search{width:100%}.form-grid,.home-tools{grid-template-columns:1fr}.map-tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -178,6 +197,7 @@ button,.nav-link,.studio,.card{transition:transform .18s ease,box-shadow .18s ea
 <a class="nav-link" href="#settings">⚙️ Settings</a>
 </nav>
 </aside>
+
 <main class="main">
 <header class="topbar">
 <input class="search" id="globalSearch" placeholder="Search your creations...">
@@ -186,7 +206,7 @@ button,.nav-link,.studio,.card{transition:transform .18s ease,box-shadow .18s ea
 
 <section class="page active" id="home">
 <div class="welcome">
-<div><span class="pill">WELCOME TO YOUR CREATIVE UNIVERSE</span><h1>Make something <span style="background:var(--rainbow);background-clip:text;color:transparent">legendary.</span></h1><p>Dream up stories, design characters, build magical worlds and bring your imagination to life. Your next adventure starts here.</p><button class="btn" onclick="go('discover')">Explore INKVERSE ✨</button></div>
+<div><span class="pill">WELCOME TO YOUR CREATIVE UNIVERSE</span><h1>Make something <span style="background:var(--rainbow);background-clip:text;color:transparent">legendary.</span></h1><p>Dream up stories, design characters, build magical worlds and bring your imagination to life. Your next adventure starts here.</p><button class="btn" onclick="go('writing')">Start Writing Stories ✨</button></div>
 <img class="hero-art" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700" alt="Fantasy landscape">
 </div>
 <div class="stats">
@@ -290,15 +310,88 @@ button,.nav-link,.studio,.card{transition:transform .18s ease,box-shadow .18s ea
 </div>
 </section>
 
+<!-- NEW WORLD BUILDER -->
 <section class="page" id="worlds">
-<h1 class="page-title">🌍 World Builder</h1><p class="page-intro">Create kingdoms, cities, magical systems and entire universes.</p>
+<h1 class="page-title">🌍 World Builder</h1>
+<p class="page-intro">Design your own universe. Make maps, invent places, create cultures and decide how your world works.</p>
+
 <div class="panel">
-<div class="field"><label>World name</label><input id="worldName" placeholder="Name your world"></div>
-<div class="field"><label>World type</label><select id="worldType"><option>Fantasy</option><option>Modern supernatural</option><option>Science fiction</option><option>School fantasy</option><option>Adventure</option><option>Other</option></select></div>
-<div class="field"><label>Locations</label><textarea id="worldPlaces" placeholder="Cities, forests, schools, castles..."></textarea></div>
-<div class="field"><label>History and lore</label><textarea id="worldLore" placeholder="What makes this world special?"></textarea></div>
-<button class="btn" id="saveWorld">Save world</button>
+<div class="form-grid">
+<div class="field"><label>🌎 World name</label><input id="worldName" placeholder="Example: The Kingdoms of Eldoria"></div>
+<div class="field"><label>World type</label><select id="worldType"><option>Fantasy</option><option>Modern supernatural</option><option>Science fiction</option><option>School fantasy</option><option>Adventure</option><option>Post-apocalyptic</option><option>Historical fantasy</option><option>Other</option></select></div>
 </div>
+</div>
+
+<div class="panel">
+<h2>🗺️ Design your world map</h2>
+<p class="muted small">Choose a tool, then click any square on the map to place it. Make your own continents, islands, forests and kingdoms.</p>
+<div class="world-layout">
+<div>
+<div class="world-map-wrap">
+<div id="worldMap" class="world-map" aria-label="Your world map"></div>
+</div>
+<div class="map-tools" id="mapTools">
+<button class="map-tool selected" data-tool="🌿"><span>🌿</span>Land</button>
+<button class="map-tool" data-tool="⛰️"><span>⛰️</span>Mountain</button>
+<button class="map-tool" data-tool="🌲"><span>🌲</span>Forest</button>
+<button class="map-tool" data-tool="🌊"><span>🌊</span>Ocean</button>
+<button class="map-tool" data-tool="🏞️"><span>🏞️</span>River</button>
+<button class="map-tool" data-tool="🏜️"><span>🏜️</span>Desert</button>
+<button class="map-tool" data-tool="🏰"><span>🏰</span>Castle</button>
+<button class="map-tool" data-tool="🏘️"><span>🏘️</span>Village</button>
+<button class="map-tool" data-tool="🏙️"><span>🏙️</span>City</button>
+<button class="map-tool" data-tool="🏫"><span>🏫</span>School</button>
+<button class="map-tool" data-tool="✨"><span>✨</span>Magic</button>
+<button class="map-tool" data-tool="erase"><span>🧽</span>Eraser</button>
+</div>
+<div class="toolbar">
+<button class="btn secondary" id="clearWorldMap">Clear map</button>
+<button class="btn secondary" id="downloadWorldMap">Download map image</button>
+</div>
+</div>
+
+<div>
+<div class="feature-panel">
+<h3>📍 Create a location</h3>
+<div class="field"><label>Location name</label><input id="locationName" placeholder="Example: Moonlight Castle"></div>
+<div class="field"><label>Location description</label><textarea id="locationDescription" placeholder="Describe this place..."></textarea></div>
+<button class="btn" id="addWorldLocation">Add location</button>
+</div>
+<div class="feature-panel">
+<h3>🧭 Your locations</h3>
+<div class="world-locations" id="worldLocationList"><div class="empty">Your locations will appear here.</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h2>📜 The history of your world</h2>
+<div class="field"><label>History and important events</label><textarea id="worldLore" placeholder="How was your world created? What important events happened? Are there ancient legends, wars or mysteries?"></textarea></div>
+<div class="field"><label>🌸 Cultures and kingdoms</label><textarea id="worldCultures" placeholder="Describe the kingdoms, people, traditions, languages and cultures..."></textarea></div>
+<div class="field"><label>🔮 Magic and special abilities</label><textarea id="worldMagic" placeholder="How does magic work? Who can use it? Are there special powers?"></textarea></div>
+<div class="field"><label>⚙️ Rules of the world</label><textarea id="worldRules" placeholder="What rules must everyone follow? What is impossible in this universe?"></textarea></div>
+<div class="field"><label>🚀 Technology and inventions</label><textarea id="worldTechnology" placeholder="Does your world have advanced technology, magical machines, airships or something else?"></textarea></div>
+</div>
+
+<div class="panel">
+<h2>✨ World idea generator</h2>
+<p class="muted">Need inspiration? Let INKVERSE suggest a starting idea.</p>
+<div class="idea-result" id="worldIdea">Your next world could be extraordinary...</div>
+<button class="btn" id="generateWorldIdea">Generate world idea</button>
+<button class="btn secondary" id="useWorldIdea">Use this idea</button>
+</div>
+
+<div class="panel">
+<h2>💾 Save your world</h2>
+<p class="muted">Your world will be saved in this browser so you can return and edit it later.</p>
+<button class="btn" id="saveWorld">Save world</button>
+<button class="btn secondary" id="newWorld">Start a new world</button>
+</div>
+
+<div class="section-head"><h2>🌟 My saved worlds</h2></div>
+<div class="item-list" id="worldList"></div>
+<p class="notice">Worlds are stored in this browser on this device. They are not yet synced to an online account.</p>
 </section>
 
 <section class="page" id="characters">
@@ -393,12 +486,22 @@ button,.nav-link,.studio,.card{transition:transform .18s ease,box-shadow .18s ea
 <script>
 const $=id=>document.getElementById(id);
 const STORE='inkverseFullDemo_v2';
-const fresh=()=>({projects:[],books:[],memories:[],clubs:[],displayName:'Creator'});
+const fresh=()=>({projects:[],books:[],memories:[],clubs:[],worlds:[],displayName:'Creator'});
 let data;
 try{data=JSON.parse(localStorage.getItem(STORE))||fresh()}catch(e){data=fresh()}
+data.projects=data.projects||[];
+data.books=data.books||[];
+data.memories=data.memories||[];
+data.clubs=data.clubs||[];
+data.worlds=data.worlds||[];
 let uploadedThisVisit=0;
 let currentFilter='All';
 let lastPrompt='';
+let currentWorldId=null;
+let selectedMapTool='🌿';
+let worldMarks=Array(96).fill('');
+let worldLocations=[];
+
 function persist(){localStorage.setItem(STORE,JSON.stringify(data));renderAll()}
 function safe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function go(id){
@@ -407,6 +510,7 @@ function go(id){
  window.location.hash=id;window.scrollTo(0,0);
 }
 document.querySelectorAll('.nav-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.getAttribute('href').slice(1))}));
+
 function addProject(type,title,content){
  if(!title.trim()){alert('Please add a title first.');return}
  data.projects.unshift({id:Date.now()+Math.random(),type,title:title.trim(),content,date:new Date().toLocaleDateString()});
@@ -422,7 +526,7 @@ function renderAll(){
  $('statStories').textContent=data.projects.filter(x=>x.type==='Story').length;
  $('statCharacters').textContent=data.projects.filter(x=>x.type==='Character').length;
  $('statUploads').textContent=uploadedThisVisit;
- renderProjects();renderBooks();renderMemories();renderClubs();
+ renderProjects();renderBooks();renderMemories();renderClubs();renderWorlds();
 }
 function renderProjects(){
  const list=data.projects.filter(x=>currentFilter==='All'||x.type===currentFilter);
@@ -436,7 +540,195 @@ $('storyText').addEventListener('input',()=>{const n=$('storyText').value.trim()
 $('saveManga').onclick=()=>addProject('Manga',$('mangaTitle').value,'Page '+$('mangaPage').value+'\n\n'+$('mangaText').value+'\n\nDialogue:\n'+$('mangaDialogue').value);
 $('saveAnime').onclick=()=>addProject('Animation',$('animeTitle').value,'Scene '+$('animeScene').value+'\n\nAction:\n'+$('animeAction').value+'\n\nCamera:\n'+$('animeCamera').value+'\n\nAudio:\n'+$('animeAudio').value);
 $('saveWebtoon').onclick=()=>addProject('Webtoon',$('webtoonTitle').value,'Episode '+$('webtoonEpisode').value+'\n\n'+$('webtoonSummary').value+'\n\nPanels:\n'+$('webtoonPanels').value);
-$('saveWorld').onclick=()=>addProject('World',$('worldName').value,'Type: '+$('worldType').value+'\n\nLocations:\n'+$('worldPlaces').value+'\n\nLore:\n'+$('worldLore').value);
+
+/* WORLD BUILDER FUNCTIONS */
+function drawWorldMap(){
+ const map=$('worldMap');
+ map.innerHTML='';
+ worldMarks.forEach((mark,index)=>{
+  const cell=document.createElement('button');
+  cell.type='button';
+  cell.className='map-cell';
+  cell.textContent=mark||'';
+  cell.title='Map square '+(index+1);
+  cell.setAttribute('aria-label','Map square '+(index+1)+(mark?', '+mark:''));
+  cell.onclick=()=>{
+   worldMarks[index]=selectedMapTool==='erase'?'':selectedMapTool;
+   drawWorldMap();
+  };
+  map.appendChild(cell);
+ });
+}
+$('mapTools').addEventListener('click',e=>{
+ const button=e.target.closest('[data-tool]');
+ if(!button)return;
+ selectedMapTool=button.dataset.tool;
+ document.querySelectorAll('.map-tool').forEach(b=>b.classList.toggle('selected',b===button));
+});
+$('clearWorldMap').onclick=()=>{
+ if(confirm('Clear the whole map?')){
+  worldMarks=Array(96).fill('');
+  drawWorldMap();
+ }
+};
+$('downloadWorldMap').onclick=()=>{
+ const canvas=document.createElement('canvas');
+ const ctx=canvas.getContext('2d');
+ const cols=12,rows=8,size=90;
+ canvas.width=cols*size;canvas.height=rows*size;
+ worldMarks.forEach((mark,i)=>{
+  const x=(i%cols)*size,y=Math.floor(i/cols)*size;
+  ctx.fillStyle=mark==='🌊'?'#83d5f0':mark==='🏜️'?'#f1d49a':mark==='🌲'?'#b7ddb0':'#d9edce';
+  ctx.fillRect(x,y,size-3,size-3);
+  if(mark){
+   ctx.font='48px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.fillText(mark,x+size/2,y+size/2);
+  }
+ });
+ const link=document.createElement('a');
+ link.download=(($('worldName').value||'my-world').replace(/[^a-z0-9]/gi,'-'))+'-map.png';
+ link.href=canvas.toDataURL('image/png');
+ link.click();
+};
+$('addWorldLocation').onclick=()=>{
+ const name=$('locationName').value.trim();
+ const description=$('locationDescription').value.trim();
+ if(!name){alert('Give your location a name first.');return}
+ worldLocations.push({id:Date.now()+Math.random(),name,description});
+ $('locationName').value='';
+ $('locationDescription').value='';
+ renderWorldLocations();
+};
+function renderWorldLocations(){
+ const list=$('worldLocationList');
+ list.innerHTML=worldLocations.length?worldLocations.map((loc,i)=>`
+ <div class="location-item">
+ <b>📍 ${safe(loc.name)}</b>
+ <p>${safe(loc.description)}</p>
+ <button class="btn danger" data-remove-location="${i}">Remove</button>
+ </div>`).join(''):'<div class="empty">Your locations will appear here.</div>';
+ list.querySelectorAll('[data-remove-location]').forEach(b=>b.onclick=()=>{
+  worldLocations.splice(Number(b.dataset.removeLocation),1);
+  renderWorldLocations();
+ });
+}
+function readWorldForm(){
+ return {
+  name:$('worldName').value.trim(),
+  type:$('worldType').value,
+  marks:[...worldMarks],
+  locations:worldLocations.map(x=>({...x})),
+  lore:$('worldLore').value,
+  cultures:$('worldCultures').value,
+  magic:$('worldMagic').value,
+  rules:$('worldRules').value,
+  technology:$('worldTechnology').value
+ };
+}
+function fillWorldForm(world){
+ $('worldName').value=world.name||'';
+ $('worldType').value=world.type||'Fantasy';
+ $('worldLore').value=world.lore||'';
+ $('worldCultures').value=world.cultures||'';
+ $('worldMagic').value=world.magic||'';
+ $('worldRules').value=world.rules||'';
+ $('worldTechnology').value=world.technology||'';
+ worldMarks=Array.isArray(world.marks)&&world.marks.length===96?[...world.marks]:Array(96).fill('');
+ worldLocations=Array.isArray(world.locations)?world.locations.map(x=>({...x})):[];
+ drawWorldMap();
+ renderWorldLocations();
+}
+$('saveWorld').onclick=()=>{
+ const world=readWorldForm();
+ if(!world.name){alert('Give your world a name first.');return}
+ if(currentWorldId){
+  const index=data.worlds.findIndex(w=>String(w.id)===String(currentWorldId));
+  if(index!==-1)data.worlds[index]={...world,id:currentWorldId};
+  else{
+   currentWorldId=Date.now()+Math.random();
+   data.worlds.unshift({...world,id:currentWorldId});
+  }
+ }else{
+  currentWorldId=Date.now()+Math.random();
+  data.worlds.unshift({...world,id:currentWorldId});
+ }
+ const summary='Type: '+world.type+'\n\nLocations: '+world.locations.map(x=>x.name).join(', ')+'\n\nHistory:\n'+world.lore+'\n\nCultures:\n'+world.cultures+'\n\nMagic:\n'+world.magic+'\n\nRules:\n'+world.rules+'\n\nTechnology:\n'+world.technology;
+ const existing=data.projects.find(p=>p.worldId===currentWorldId);
+ if(existing){
+  existing.title=world.name;
+  existing.content=summary;
+  existing.date=new Date().toLocaleDateString();
+ }else{
+  data.projects.unshift({id:Date.now()+Math.random(),worldId:currentWorldId,type:'World',title:world.name,content:summary,date:new Date().toLocaleDateString()});
+ }
+ persist();
+ showToast('Your world has been saved! 🌍');
+};
+function renderWorlds(){
+ const list=$('worldList');
+ if(!list)return;
+ list.innerHTML=data.worlds.length?data.worlds.map(world=>{
+  const marks=Array.isArray(world.marks)?world.marks:Array(96).fill('');
+  return `<article class="saved-item">
+   <span class="pill">${safe(world.type)}</span>
+   <h3>🌍 ${safe(world.name)}</h3>
+   <div class="world-saved-map">${marks.map(mark=>`<span>${safe(mark||'')}</span>`).join('')}</div>
+   <p>${safe(world.locations?.length||0)} locations · ${safe(world.locations?.map(x=>x.name).join(', ')||'No locations yet')}</p>
+   <button class="btn" data-open-world="${world.id}">Open and edit</button>
+   <button class="btn danger" data-delete-world="${world.id}">Delete world</button>
+  </article>`;
+ }).join(''):'<div class="empty">You haven't saved a world yet. Create your first one above! ✨</div>';
+ list.querySelectorAll('[data-open-world]').forEach(button=>button.onclick=()=>{
+  const world=data.worlds.find(w=>String(w.id)===button.dataset.openWorld);
+  if(!world)return;
+  currentWorldId=world.id;
+  fillWorldForm(world);
+  go('worlds');
+  window.scrollTo(0,0);
+  showToast('World opened. You can edit it now.');
+ });
+ list.querySelectorAll('[data-delete-world]').forEach(button=>button.onclick=()=>{
+  if(!confirm('Delete this saved world?'))return;
+  const id=button.dataset.deleteWorld;
+  data.worlds=data.worlds.filter(w=>String(w.id)!==id);
+  data.projects=data.projects.filter(p=>String(p.worldId)!==id);
+  if(String(currentWorldId)===id)startNewWorld();
+  persist();
+  showToast('World deleted.');
+ });
+}
+function startNewWorld(){
+ currentWorldId=null;
+ fillWorldForm({name:'',type:'Fantasy',marks:Array(96).fill(''),locations:[],lore:'',cultures:'',magic:'',rules:'',technology:''});
+}
+$('newWorld').onclick=()=>{
+ if(confirm('Start a new world? Make sure you have saved your current world first.')){
+  startNewWorld();
+  showToast('A new world is ready!');
+ }
+};
+const worldIdeas=[
+ {name:'The Seven Floating Kingdoms',type:'Fantasy',idea:'Seven kingdoms float above an endless ocean. Each kingdom has its own culture, rulers and magical secrets.'},
+ {name:'Moonlight Academy',type:'School fantasy',idea:'A school hidden inside a giant forest trains students who have unusual powers. The school changes its location every year.'},
+ {name:'The Forgotten Star',type:'Science fiction',idea:'A distant planet contains ancient cities, strange creatures and a secret about the first explorers.'},
+ {name:'The Whispering Isles',type:'Adventure',idea:'A chain of mysterious islands appears only when the moon is full. Each island follows different rules.'},
+ {name:'The Kingdom Beneath',type:'Modern supernatural',idea:'A secret kingdom exists beneath an ordinary city. Its people have lived unseen for hundreds of years.'}
+];
+let activeWorldIdea=null;
+$('generateWorldIdea').onclick=()=>{
+ activeWorldIdea=worldIdeas[Math.floor(Math.random()*worldIdeas.length)];
+ $('worldIdea').textContent=activeWorldIdea.name+': '+activeWorldIdea.idea;
+};
+$('useWorldIdea').onclick=()=>{
+ if(!activeWorldIdea){alert('Generate an idea first.');return}
+ $('worldName').value=activeWorldIdea.name;
+ $('worldType').value=activeWorldIdea.type;
+ $('worldLore').value=activeWorldIdea.idea;
+ showToast('World idea added to your editor!');
+};
+drawWorldMap();
+renderWorldLocations();
+
 $('saveCharacter').onclick=()=>addProject('Character',$('charName').value,'Role: '+$('charRole').value+'\nPersonality: '+$('charPersonality').value+'\nAbilities: '+$('charAbilities').value+'\n\nBackstory:\n'+$('charBackstory').value);
 $('saveMemory').onclick=()=>{
  let note=$('memoryNote').value.trim();if(!note){alert('Write a note first.');return}
@@ -509,7 +801,7 @@ $('exportData').onclick=()=>{
  let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='inkverse-my-data.json';a.click();URL.revokeObjectURL(a.href);
 };
 $('clearData').onclick=()=>{
- if(confirm('This will erase saved demo projects, reading shelf, notes and club ideas from this browser. Continue?')){data=fresh();persist();showToast('Local demo data cleared.')}
+ if(confirm('This will erase saved demo projects, worlds, reading shelf, notes and club ideas from this browser. Continue?')){data=fresh();startNewWorld();persist();showToast('Local demo data cleared.')}
 };
 
 /* 40 ACCESSIBILITY OPTIONS */
