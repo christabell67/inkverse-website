@@ -1,241 +1,582 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff5fb">
-  <title>INKVERSE | Your Creative Universe</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Nunito, sans-serif; background: #fffafd; color: #39334c; }
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-    .app { display: flex; min-height: 100vh; }
-    .sidebar { width: 245px; flex-shrink: 0; background: white; padding: 25px 17px; border-right: 1px solid #f1e8f5; }
-    .logo { font-size: 27px; font-weight: 900; letter-spacing: 1px; background: linear-gradient(90deg,#ff6d9e,#a47aff,#50bde9,#50cda8); background-clip: text; color: transparent; }
-    .tagline { font-size: 10px; color: #92899f; margin: 3px 0 27px; }
-    .profile { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 15px; background: #fff4fa; margin-bottom: 25px; }
-    .avatar { width: 39px; height: 39px; border-radius: 50%; background: linear-gradient(135deg,#ffc4df,#c7baff,#a9e8fa); display: grid; place-items: center; font-size: 21px; }
-    .profile small { display: block; color: #92899f; }
-    .nav-heading { font-size: 10px; font-weight: 900; letter-spacing: 1.4px; color: #aaa0b5; margin: 20px 10px 8px; }
-    .nav-link { display: flex; gap: 12px; align-items: center; padding: 10px 12px; margin: 3px 0; border-radius: 11px; color: #70677f; text-decoration: none; font-size: 13px; font-weight: 700; }
-    .nav-link:hover, .nav-link.active { background: linear-gradient(90deg,#fff0f7,#f1edff,#eaf8ff); color: #8156bc; }
-    .main { flex: 1; min-width: 0; padding: 25px 32px 50px; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 25px; }
-    .search { width: min(380px,55%); border: 1px solid #eee5f2; background: white; border-radius: 30px; padding: 12px 17px; outline: none; }
-    .top-actions { display: flex; align-items: center; gap: 13px; }
-    .round-button { border: 0; background: white; border-radius: 50%; width: 40px; height: 40px; box-shadow: 0 3px 15px #44305b10; }
-    .welcome { position: relative; overflow: hidden; min-height: 250px; border-radius: 25px; padding: 35px; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: linear-gradient(110deg,#ffe8f2,#eeeaff 55%,#e3f7ff); }
-    .welcome h1 { font-size: clamp(27px,4vw,42px); margin: 8px 0; line-height: 1.15; }
-    .welcome p { color: #716880; max-width: 460px; line-height: 1.7; }
-    .rainbow-text { background: linear-gradient(90deg,#ff6c9f,#a16bdf,#48aee8,#39bfa0); background-clip: text; color: transparent; }
-    .primary-button { border: 0; color: white; font-weight: 900; padding: 12px 20px; border-radius: 25px; background: linear-gradient(90deg,#ff78a9,#a47aff,#55bde8); box-shadow: 0 6px 15px #a47aff35; }
-    .hero-art { width: 35%; max-width: 330px; min-width: 170px; border-radius: 20px; object-fit: cover; }
-    .section-title { display: flex; justify-content: space-between; align-items: center; margin: 30px 0 15px; }
-    .section-title h2 { margin: 0; font-size: 21px; }
-    .section-title a { color: #9871cb; font-size: 12px; font-weight: 800; text-decoration: none; }
-    .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 20px; }
-    .stat, .card { background: white; border: 1px solid #f1e9f4; border-radius: 18px; padding: 18px; box-shadow: 0 5px 20px #55406608; }
-    .stat-icon { font-size: 23px; }
-    .stat strong { display: block; font-size: 23px; margin-top: 7px; }
-    .stat small { color: #92899f; }
-    .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px; }
-    .card { padding: 0; overflow: hidden; }
-    .card img { width: 100%; height: 155px; object-fit: cover; display: block; }
-    .card-content { padding: 15px; }
-    .card h3 { margin: 0 0 6px; font-size: 16px; }
-    .card p { margin: 0; color: #92899f; font-size: 12px; line-height: 1.6; }
-    .studio-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; }
-    .studio { border: 1px solid #f0e7f4; background: white; border-radius: 16px; padding: 18px 12px; text-align: center; color: #61566f; font-weight: 800; }
-    .studio span { display: block; font-size: 27px; margin-bottom: 8px; }
-    .studio:hover { background: #fff2f8; transform: translateY(-2px); }
-    .bottom-banner { margin-top: 28px; padding: 22px; border-radius: 19px; background: linear-gradient(100deg,#e9f8ff,#f5eaff,#fff0f6); }
-    .bottom-banner h3 { margin: 0 0 5px; }
-    .bottom-banner p { margin: 0; color: #82788e; font-size: 13px; }
-    .page-section { display: none; }
-    .page-section.active { display: block; }
-    @media(max-width:1000px) { .sidebar { width: 210px; } .cards { grid-template-columns: repeat(2,1fr); } .studio-grid { grid-template-columns: repeat(2,1fr); } }
-    @media(max-width:700px) { .app { display: block; } .sidebar { width: 100%; border-right: 0; border-bottom: 1px solid #eee; padding: 15px; } .sidebar nav { display: flex; overflow-x: auto; gap: 5px; } .nav-heading { display: none; } .nav-link { white-space: nowrap; } .profile { display: none; } .main { padding: 18px; } .welcome { padding: 23px; } .hero-art { width: 35%; min-width: 110px; } .stats { grid-template-columns: repeat(2,1fr); } .cards { grid-template-columns: 1fr; } .topbar { flex-wrap: wrap; } .search { width: 100%; } }
-  </style>
-</head>
-<body>
-<div class="app">
-  <aside class="sidebar">
-    <div class="logo">✦ INKVERSE</div>
-    <div class="tagline">YOUR WORLD. YOUR STORY. YOUR UNIVERSE.</div>
-    <div class="profile">
-      <div class="avatar">🌸</div>
-      <div><strong id="profile-name">Creator</strong><small>Welcome back!</small></div>
-    </div>
-    <nav>
-      <div class="nav-heading">MAIN</div>
-      <a class="nav-link active" href="#home" onclick="showPage('home',this)">🏠 Home</a>
-      <a class="nav-link" href="#discover" onclick="showPage('discover',this)">🔎 Discover</a>
-      <a class="nav-link" href="#library" onclick="showPage('library',this)">📚 Manga Library</a>
-      <a class="nav-link" href="#my-creations" onclick="showPage('my-creations',this)">🎨 My Creations</a>
-      <a class="nav-link" href="#upload-centre" onclick="showPage('upload-centre',this)">📤 Upload Centre</a>
-      <div class="nav-heading">CREATE</div>
-      <a class="nav-link" href="#manga-studio" onclick="showPage('manga-studio',this)">🖋️ Manga Studio</a>
-      <a class="nav-link" href="#anime-studio" onclick="showPage('anime-studio',this)">🎬 Anime Studio</a>
-      <a class="nav-link" href="#webtoon-studio" onclick="showPage('webtoon-studio',this)">📱 Webtoon Studio</a>
-      <a class="nav-link" href="#story-studio" onclick="showPage('story-studio',this)">✍️ Story Writing</a>
-      <a class="nav-link" href="#world-builder" onclick="showPage('world-builder',this)">🏰 World Builder</a>
-      <a class="nav-link" href="#characters" onclick="showPage('characters',this)">🌟 Characters</a>
-      <div class="nav-heading">COMMUNITY</div>
-      <a class="nav-link" href="#community" onclick="showPage('community',this)">💬 Community</a>
-      <a class="nav-link" href="#clubs" onclick="showPage('clubs',this)">🫶 Clubs & Groups</a>
-      <a class="nav-link" href="#competitions" onclick="showPage('competitions',this)">🏆 Competitions</a>
-      <a class="nav-link" href="#events" onclick="showPage('events',this)">🎉 Events</a>
-      <div class="nav-heading">YOUR INKVERSE</div>
-      <a class="nav-link" href="#story-memory-manager" onclick="showPage('story-memory-manager',this)">🧠 Story Memory</a>
-      <a class="nav-link" href="#ai-studio" onclick="showPage('ai-studio',this)">✨ INKWAVE AI</a>
-      <a class="nav-link" href="#accessibility-centre" onclick="showPage('accessibility-centre',this)">♿ Accessibility Centre</a>
-      <a class="nav-link" href="#settings" onclick="showPage('settings',this)">⚙️ Settings</a>
-    </nav>
-  </aside>
+/* ==========================================
+   INKVERSE — RAINBOW DASHBOARD DESIGN
+   ========================================== */
 
-  <main class="main">
-    <header class="topbar">
-      <input class="search" type="search" placeholder="🔎 Search stories, characters, creators...">
-      <div class="top-actions">
-        <button class="round-button" aria-label="Notifications">🔔</button>
-        <button class="round-button" aria-label="Profile">🌸</button>
-      </div>
-    </header>
+:root {
+  --pink: #ff8fbd;
+  --purple: #ad91f5;
+  --blue: #83cfff;
+  --green: #83dfc2;
+  --yellow: #ffe49a;
+  --text: #453b59;
+  --muted: #91879f;
+  --white: #ffffff;
+  --background: #fffaff;
+  --border: #f0e8f5;
+  --rainbow: linear-gradient(
+    110deg,
+    #ff82b5,
+    #b28afa,
+    #78c9f5,
+    #7cdbbd
+  );
+}
 
-    <section class="page-section active" id="home">
-      <div class="welcome">
-        <div>
-          <span class="rainbow-text"><strong>✦ YOUR CREATIVE UNIVERSE</strong></span>
-          <h1>Welcome to<br><span class="rainbow-text">INKVERSE!</span></h1>
-          <p>Where imagination becomes infinite and every creator belongs. Dream up stories, design characters and build worlds that are yours.</p>
-          <button class="primary-button" onclick="showPage('manga-studio')">Start Creating ✨</button>
-        </div>
-        <img class="hero-art" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700" alt="Dreamlike fantasy castle landscape">
-      </div>
+* {
+  box-sizing: border-box;
+}
 
-      <div class="stats">
-        <div class="stat"><span class="stat-icon">📖</span><strong>My Stories</strong><small>Your creative library</small></div>
-        <div class="stat"><span class="stat-icon">🎨</span><strong>My Artwork</strong><small>Your imagination</small></div>
-        <div class="stat"><span class="stat-icon">🌍</span><strong>My Worlds</strong><small>Worlds you've created</small></div>
-        <div class="stat"><span class="stat-icon">⭐</span><strong>My Characters</strong><small>Your original cast</small></div>
-      </div>
+html {
+  scroll-behavior: smooth;
+}
 
-      <div class="section-title"><h2>Explore Your Universe ✨</h2><a href="#discover" onclick="showPage('discover')">Explore all →</a></div>
-      <div class="cards">
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700" alt="Fantasy castle">
-          <div class="card-content"><h3>🏰 World Builder</h3><p>Create magical kingdoms, mysterious lands and incredible universes.</p></div>
-        </article>
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=700" alt="Anime-inspired illustration">
-          <div class="card-content"><h3>🌸 Anime Universe</h3><p>Explore characters, animation ideas and imaginative adventures.</p></div>
-        </article>
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=700" alt="Creative art supplies">
-          <div class="card-content"><h3>🎨 Creator Showcase</h3><p>Give your original creations a place to shine.</p></div>
-        </article>
-      </div>
+body {
+  margin: 0 !important;
+  background: var(--background) !important;
+  color: var(--text) !important;
+  font-family: "Nunito", sans-serif !important;
+  min-height: 100vh;
+}
 
-      <div class="section-title"><h2>Your Creative Studios 🖋️</h2></div>
-      <div class="studio-grid">
-        <button class="studio" onclick="showPage('manga-studio')"><span>📚</span>Manga Studio</button>
-        <button class="studio" onclick="showPage('anime-studio')"><span>🎬</span>Anime Studio</button>
-        <button class="studio" onclick="showPage('webtoon-studio')"><span>📱</span>Webtoon Studio</button>
-        <button class="studio" onclick="showPage('story-studio')"><span>✍️</span>Story Writing</button>
-        <button class="studio" onclick="showPage('world-builder')"><span>🏰</span>World Builder</button>
-        <button class="studio" onclick="showPage('characters')"><span>🌟</span>Characters</button>
-        <button class="studio" onclick="showPage('ai-studio')"><span>✨</span>INKWAVE AI</button>
-        <button class="studio" onclick="showPage('upload-centre')"><span>📤</span>Upload Artwork</button>
-      </div>
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
 
-      <div class="bottom-banner">
-        <h3>🌈 Every creator belongs in INKVERSE.</h3>
-        <p>Your ideas matter. Your stories matter. Let your imagination shine!</p>
-      </div>
-    </section>
+/* ==========================================
+   MAIN WEBSITE LAYOUT
+   ========================================== */
 
-    <section class="page-section" id="discover"><h1>Discover ✨</h1><p>Explore stories, artwork, characters and new creative worlds.</p></section>
-    <section class="page-section" id="library"><h1>📚 Manga Library</h1><p>Your reading universe is waiting to be filled.</p></section>
-    <section class="page-section" id="my-creations"><h1>🎨 My Creations</h1><p>Your stories, artwork, manga and projects will appear here.</p></section>
-    <section class="page-section" id="upload-centre"><h1>📤 Upload Centre</h1><p>Choose artwork and creative files from your device.</p><input type="file" id="creative-file-upload" multiple accept="image/*,audio/*,video/*,.pdf"><div id="upload-preview"></div></section>
-    <section class="page-section" id="manga-studio"><h1>🖋️ Manga Studio</h1><p>Bring your manga ideas to life.</p></section>
-    <section class="page-section" id="anime-studio"><h1>🎬 Anime Studio</h1><p>Plan your own animated adventures.</p></section>
-    <section class="page-section" id="webtoon-studio"><h1>📱 Webtoon Studio</h1><p>Create vertical stories and comics.</p></section>
-    <section class="page-section" id="story-studio"><h1>✍️ Story Writing</h1><p>Write your next unforgettable story.</p></section>
-    <section class="page-section" id="world-builder"><h1>🏰 World Builder</h1><p>Design kingdoms, maps and fantasy worlds.</p></section>
-    <section class="page-section" id="characters"><h1>🌟 Characters</h1><p>Create and organise your original characters.</p></section>
-    <section class="page-section" id="community"><h1>💬 Community</h1><p>A place for creative ideas and inspiration.</p></section>
-    <section class="page-section" id="clubs"><h1>🫶 Clubs & Groups</h1><p>Find people who enjoy creating similar things.</p></section>
-    <section class="page-section" id="competitions"><h1>🏆 Competitions</h1><p>Creative challenges and showcases.</p></section>
-    <section class="page-section" id="events"><h1>🎉 Events</h1><p>Celebrate creativity throughout the year.</p></section>
-    <section class="page-section" id="story-memory-manager"><h1>🧠 Story Memory</h1><p>Keep track of your characters, worlds and plots.</p><label for="memory-category">Category</label><select id="memory-category"><option>General</option><option>Characters</option><option>Worlds</option><option>Plot</option><option>Relationships</option><option>Chapters</option></select><textarea id="memory-note" placeholder="Write a story note..." rows="5"></textarea><button class="primary-button" onclick="saveStoryNote()">Save Note</button><div id="memory-notes"></div></section>
-    <section class="page-section" id="ai-studio"><h1>✨ INKWAVE AI</h1><p>Let imagination flow. Brainstorm story ideas and characters.</p><textarea id="inkwave-prompt" rows="4" placeholder="Tell INKWAVE what you are creating..."></textarea><button class="primary-button" onclick="alert('INKWAVE AI needs a connected AI service before it can generate replies.')">Create with INKWAVE</button></section>
-    <section class="page-section" id="accessibility-centre"><h1>♿ Accessibility Centre</h1><p>Explore reading, display and navigation preferences.</p><button onclick="document.body.style.fontSize='18px'">Larger text</button><button onclick="document.body.classList.toggle('high-contrast')">Toggle contrast</button></section>
-    <section class="page-section" id="settings"><h1>⚙️ Settings</h1><p>Personalise your INKVERSE experience.</p></section>
-  </main>
-</div>
+.app {
+  display: flex !important;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 90% 5%, #f5eaff 0, transparent 22%),
+    radial-gradient(circle at 50% 100%, #eaf8ff 0, transparent 25%),
+    #fffaff;
+}
 
-<script>
-  function showPage(pageId, link) {
-    document.querySelectorAll('.page-section').forEach(section => {
-      section.classList.remove('active');
-    });
-    const page = document.getElementById(pageId);
-    if (page) page.classList.add('active');
-    document.querySelectorAll('.nav-link').forEach(item => item.classList.remove('active'));
-    if (link) link.classList.add('active');
-    window.scrollTo({top: 0, behavior: 'smooth'});
+/* ==========================================
+   SIDEBAR
+   ========================================== */
+
+.sidebar {
+  width: 245px !important;
+  min-width: 245px;
+  background: rgba(255,255,255,0.96) !important;
+  border-right: 1px solid var(--border);
+  padding: 25px 17px !important;
+  box-shadow: 5px 0 25px rgba(100,70,130,0.035);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 27px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1px;
+  background: var(--rainbow);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent !important;
+}
+
+.tagline {
+  font-size: 9px !important;
+  letter-spacing: 1px;
+  color: #a69aae !important;
+  font-weight: 800;
+  margin-bottom: 27px !important;
+}
+
+.profile {
+  background: linear-gradient(120deg,#fff0f7,#f2edff,#eaf8ff) !important;
+  border: 1px solid #f1e5fa;
+  border-radius: 16px !important;
+  padding: 12px !important;
+  margin-bottom: 25px;
+}
+
+.avatar {
+  background: var(--rainbow) !important;
+  box-shadow: 0 4px 12px #b28afa30;
+}
+
+.profile strong {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.profile small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.nav-heading {
+  color: #b0a2bc !important;
+  font-size: 10px !important;
+  letter-spacing: 1.5px;
+  font-weight: 900;
+  margin: 21px 10px 8px !important;
+}
+
+.nav-link {
+  color: #71677f !important;
+  border-radius: 11px !important;
+  padding: 10px 12px !important;
+  margin: 3px 0 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  transition: 0.2s ease;
+}
+
+.nav-link:hover {
+  background: linear-gradient(90deg,#fff0f7,#f1edff,#eaf8ff) !important;
+  color: #9669d0 !important;
+  transform: translateX(3px);
+}
+
+.nav-link.active {
+  background: linear-gradient(90deg,#ffe8f3,#eee8ff,#e6f6ff) !important;
+  color: #895bc5 !important;
+  box-shadow: inset 3px 0 0 #c39af5;
+}
+
+/* ==========================================
+   MAIN CONTENT AND TOP BAR
+   ========================================== */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 25px 32px 50px !important;
+}
+
+.topbar {
+  min-height: 55px;
+  margin-bottom: 25px !important;
+}
+
+.search {
+  background: white !important;
+  border: 1px solid #eee5f4 !important;
+  border-radius: 30px !important;
+  padding: 13px 19px !important;
+  color: var(--text);
+  box-shadow: 0 4px 15px #72538b08;
+}
+
+.search:focus {
+  border-color: #c6a6f5 !important;
+  outline: none;
+  box-shadow: 0 0 0 3px #c6a6f525;
+}
+
+.round-button {
+  background: white !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 4px 15px #72538b10;
+  transition: 0.2s;
+}
+
+.round-button:hover {
+  transform: translateY(-3px);
+  background: #fff0f7 !important;
+}
+
+/* ==========================================
+   WELCOME BANNER
+   ========================================== */
+
+.welcome {
+  position: relative;
+  min-height: 270px !important;
+  border-radius: 25px !important;
+  padding: 35px !important;
+  background:
+    radial-gradient(circle at 85% 20%,#ffffffa8 0 5px,transparent 6px),
+    radial-gradient(circle at 75% 75%,#ffffffa8 0 4px,transparent 5px),
+    linear-gradient(115deg,#ffe5f1,#eee8ff 52%,#def4ff) !important;
+  border: 1px solid #f2e6fa;
+  box-shadow: 0 10px 30px #a47aff12;
+}
+
+.welcome::before {
+  content: "✦  ✧  ✦";
+  position: absolute;
+  right: 38%;
+  top: 20px;
+  color: #ffffff;
+  font-size: 24px;
+  letter-spacing: 13px;
+  pointer-events: none;
+}
+
+.welcome h1 {
+  color: #514361;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.welcome p {
+  color: #81758e !important;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.rainbow-text {
+  background: var(--rainbow) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+}
+
+.hero-art {
+  border-radius: 22px !important;
+  box-shadow: 0 12px 30px #795c9c25;
+  border: 4px solid #ffffffb8;
+  min-height: 175px;
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.primary-button {
+  background: var(--rainbow) !important;
+  border: none !important;
+  color: white !important;
+  padding: 13px 23px !important;
+  border-radius: 30px !important;
+  font-size: 13px;
+  font-weight: 900 !important;
+  box-shadow: 0 7px 17px #ad91f540;
+  transition: 0.2s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px #ad91f555;
+}
+
+/* ==========================================
+   STATISTICS CARDS
+   ========================================== */
+
+.stats {
+  gap: 15px !important;
+  margin-top: 22px !important;
+}
+
+.stat {
+  background: white !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 18px !important;
+  padding: 20px !important;
+  box-shadow: 0 6px 20px #5e477b08;
+  transition: 0.2s;
+}
+
+.stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #a47aff18;
+}
+
+.stat-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  background: linear-gradient(135deg,#fff0f7,#eeeaff,#e8f8ff);
+}
+
+.stat strong {
+  color: var(--text);
+  font-size: 19px !important;
+}
+
+.stat small {
+  color: var(--muted) !important;
+}
+
+/* ==========================================
+   SECTION HEADINGS
+   ========================================== */
+
+.section-title {
+  margin: 32px 0 17px !important;
+}
+
+.section-title h2 {
+  color: #514361;
+  font-size: 21px !important;
+  font-weight: 900;
+}
+
+.section-title a {
+  color: #a076d5 !important;
+  text-decoration: none;
+}
+
+.section-title a:hover {
+  color: #ed78aa !important;
+}
+
+/* ==========================================
+   FEATURE CARDS
+   ========================================== */
+
+.cards {
+  gap: 18px !important;
+}
+
+.card {
+  background: white !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 20px !important;
+  overflow: hidden;
+  box-shadow: 0 6px 22px #5e477b09;
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px #a47aff20;
+}
+
+.card img {
+  width: 100%;
+  height: 165px !important;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 17px !important;
+}
+
+.card h3 {
+  color: #514361;
+  font-weight: 900;
+}
+
+.card p {
+  color: #92899f !important;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   CREATIVE STUDIOS
+   ========================================== */
+
+.studio-grid {
+  gap: 14px !important;
+}
+
+.studio {
+  background: white !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 17px !important;
+  color: #625570 !important;
+  font-size: 13px;
+  min-height: 105px;
+  box-shadow: 0 5px 16px #5e477b08;
+  transition: 0.2s ease;
+}
+
+.studio span {
+  font-size: 29px !important;
+}
+
+.studio:hover {
+  background: linear-gradient(135deg,#fff0f7,#f1edff,#eaf8ff) !important;
+  border-color: #e3d3f8 !important;
+  transform: translateY(-4px);
+}
+
+/* ==========================================
+   BOTTOM BANNER
+   ========================================== */
+
+.bottom-banner {
+  background: linear-gradient(110deg,#ffeaf4,#f0eaff,#e6f7ff) !important;
+  border: 1px solid #eee3f7;
+  border-radius: 20px !important;
+  padding: 25px !important;
+  margin-top: 30px !important;
+}
+
+.bottom-banner h3 {
+  color: #67527f;
+  font-weight: 900;
+}
+
+.bottom-banner p {
+  color: #887d98 !important;
+}
+
+/* ==========================================
+   OTHER PAGES
+   ========================================== */
+
+.page-section:not(#home) {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 27px;
+  min-height: 350px;
+  box-shadow: 0 6px 22px #5e477b08;
+}
+
+.page-section h1 {
+  color: #59476f;
+  font-weight: 900;
+}
+
+.page-section p {
+  color: #8c8199;
+  line-height: 1.8;
+}
+
+.page-section textarea,
+.page-section select,
+.page-section input {
+  max-width: 100%;
+  border: 1px solid #eadff2;
+  border-radius: 12px;
+  padding: 12px;
+  background: #fffaff;
+  color: var(--text);
+  margin: 10px 0;
+}
+
+.page-section textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.page-section textarea:focus,
+.page-section select:focus,
+.page-section input:focus {
+  outline: none;
+  border-color: #b99aee;
+  box-shadow: 0 0 0 3px #b99aee25;
+}
+
+/* ==========================================
+   HIGH CONTRAST ACCESSIBILITY
+   ========================================== */
+
+.high-contrast {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.high-contrast p,
+.high-contrast small {
+  color: #222222 !important;
+}
+
+/* ==========================================
+   SCROLLBARS
+   ========================================== */
+
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: linear-gradient(#ff9bc5,#b99aff,#83d2f5);
+  border-radius: 10px;
+}
+
+/* ==========================================
+   MOBILE DESIGN
+   ========================================== */
+
+@media (max-width: 1000px) {
+  .sidebar {
+    width: 210px !important;
+    min-width: 210px;
   }
 
-  function saveStoryNote() {
-    const category = document.getElementById('memory-category').value;
-    const note = document.getElementById('memory-note').value.trim();
-    if (!note) {
-      alert('Write a note first!');
-      return;
-    }
-    const saved = JSON.parse(localStorage.getItem('inkverseStoryNotes') || '[]');
-    saved.push({category, note});
-    localStorage.setItem('inkverseStoryNotes', JSON.stringify(saved));
-    document.getElementById('memory-note').value = '';
-    displayStoryNotes();
+  .main {
+    padding: 22px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .app {
+    display: block !important;
   }
 
-  function displayStoryNotes() {
-    const saved = JSON.parse(localStorage.getItem('inkverseStoryNotes') || '[]');
-    const container = document.getElementById('memory-notes');
-    if (!container) return;
-    container.innerHTML = saved.map(item =>
-      '<article class="card-content"><strong>' +
-      escapeNote(item.category) + '</strong><p>' +
-      escapeNote(item.note) + '</p></article>'
-    ).join('');
+  .sidebar {
+    position: relative;
+    width: 100% !important;
+    min-width: 0;
+    height: auto;
+    padding: 15px !important;
   }
 
-  function escapeNote(value) {
-    const element = document.createElement('span');
-    element.textContent = value;
-    return element.innerHTML;
+  .sidebar nav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 5px;
   }
 
-  displayStoryNotes();
-
-  const uploadInput = document.getElementById('creative-file-upload');
-  if (uploadInput) {
-    uploadInput.addEventListener('change', function() {
-      const preview = document.getElementById('upload-preview');
-      preview.innerHTML = '';
-      Array.from(this.files).forEach(file => {
-        const item = document.createElement('p');
-        item.textContent = '📎 ' + file.name;
-        preview.appendChild(item);
-      });
-    });
+  .nav-heading {
+    display: none;
   }
-</script>
-</body>
-</html>
+
+  .nav-link {
+    white-space: nowrap;
+  }
+
+  .profile {
+    display: none;
+  }
+
+  .main {
+    padding: 17px !important;
+  }
+
+  .welcome {
+    padding: 22px !important;
+    min-height: 210px !important;
+  }
+
+  .welcome h1 {
+    font-size: 27px;
+  }
+
+  .hero-art {
+    min-width: 100px;
+    width: 35%;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2,1fr) !important;
+  }
+
+  .cards {
+    grid-template-columns: 1fr !important;
+  }
+
+  .studio-grid {
+    grid-template-columns: repeat(2,1fr) !important;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .search {
+    width: 100% !important;
+  }
+}
