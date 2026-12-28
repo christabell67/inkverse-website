@@ -1,241 +1,601 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff5fb">
-  <title>INKVERSE | Your Creative Universe</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Nunito, sans-serif; background: #fffafd; color: #39334c; }
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-    .app { display: flex; min-height: 100vh; }
-    .sidebar { width: 245px; flex-shrink: 0; background: white; padding: 25px 17px; border-right: 1px solid #f1e8f5; }
-    .logo { font-size: 27px; font-weight: 900; letter-spacing: 1px; background: linear-gradient(90deg,#ff6d9e,#a47aff,#50bde9,#50cda8); background-clip: text; color: transparent; }
-    .tagline { font-size: 10px; color: #92899f; margin: 3px 0 27px; }
-    .profile { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 15px; background: #fff4fa; margin-bottom: 25px; }
-    .avatar { width: 39px; height: 39px; border-radius: 50%; background: linear-gradient(135deg,#ffc4df,#c7baff,#a9e8fa); display: grid; place-items: center; font-size: 21px; }
-    .profile small { display: block; color: #92899f; }
-    .nav-heading { font-size: 10px; font-weight: 900; letter-spacing: 1.4px; color: #aaa0b5; margin: 20px 10px 8px; }
-    .nav-link { display: flex; gap: 12px; align-items: center; padding: 10px 12px; margin: 3px 0; border-radius: 11px; color: #70677f; text-decoration: none; font-size: 13px; font-weight: 700; }
-    .nav-link:hover, .nav-link.active { background: linear-gradient(90deg,#fff0f7,#f1edff,#eaf8ff); color: #8156bc; }
-    .main { flex: 1; min-width: 0; padding: 25px 32px 50px; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 25px; }
-    .search { width: min(380px,55%); border: 1px solid #eee5f2; background: white; border-radius: 30px; padding: 12px 17px; outline: none; }
-    .top-actions { display: flex; align-items: center; gap: 13px; }
-    .round-button { border: 0; background: white; border-radius: 50%; width: 40px; height: 40px; box-shadow: 0 3px 15px #44305b10; }
-    .welcome { position: relative; overflow: hidden; min-height: 250px; border-radius: 25px; padding: 35px; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: linear-gradient(110deg,#ffe8f2,#eeeaff 55%,#e3f7ff); }
-    .welcome h1 { font-size: clamp(27px,4vw,42px); margin: 8px 0; line-height: 1.15; }
-    .welcome p { color: #716880; max-width: 460px; line-height: 1.7; }
-    .rainbow-text { background: linear-gradient(90deg,#ff6c9f,#a16bdf,#48aee8,#39bfa0); background-clip: text; color: transparent; }
-    .primary-button { border: 0; color: white; font-weight: 900; padding: 12px 20px; border-radius: 25px; background: linear-gradient(90deg,#ff78a9,#a47aff,#55bde8); box-shadow: 0 6px 15px #a47aff35; }
-    .hero-art { width: 35%; max-width: 330px; min-width: 170px; border-radius: 20px; object-fit: cover; }
-    .section-title { display: flex; justify-content: space-between; align-items: center; margin: 30px 0 15px; }
-    .section-title h2 { margin: 0; font-size: 21px; }
-    .section-title a { color: #9871cb; font-size: 12px; font-weight: 800; text-decoration: none; }
-    .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 20px; }
-    .stat, .card { background: white; border: 1px solid #f1e9f4; border-radius: 18px; padding: 18px; box-shadow: 0 5px 20px #55406608; }
-    .stat-icon { font-size: 23px; }
-    .stat strong { display: block; font-size: 23px; margin-top: 7px; }
-    .stat small { color: #92899f; }
-    .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px; }
-    .card { padding: 0; overflow: hidden; }
-    .card img { width: 100%; height: 155px; object-fit: cover; display: block; }
-    .card-content { padding: 15px; }
-    .card h3 { margin: 0 0 6px; font-size: 16px; }
-    .card p { margin: 0; color: #92899f; font-size: 12px; line-height: 1.6; }
-    .studio-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; }
-    .studio { border: 1px solid #f0e7f4; background: white; border-radius: 16px; padding: 18px 12px; text-align: center; color: #61566f; font-weight: 800; }
-    .studio span { display: block; font-size: 27px; margin-bottom: 8px; }
-    .studio:hover { background: #fff2f8; transform: translateY(-2px); }
-    .bottom-banner { margin-top: 28px; padding: 22px; border-radius: 19px; background: linear-gradient(100deg,#e9f8ff,#f5eaff,#fff0f6); }
-    .bottom-banner h3 { margin: 0 0 5px; }
-    .bottom-banner p { margin: 0; color: #82788e; font-size: 13px; }
-    .page-section { display: none; }
-    .page-section.active { display: block; }
-    @media(max-width:1000px) { .sidebar { width: 210px; } .cards { grid-template-columns: repeat(2,1fr); } .studio-grid { grid-template-columns: repeat(2,1fr); } }
-    @media(max-width:700px) { .app { display: block; } .sidebar { width: 100%; border-right: 0; border-bottom: 1px solid #eee; padding: 15px; } .sidebar nav { display: flex; overflow-x: auto; gap: 5px; } .nav-heading { display: none; } .nav-link { white-space: nowrap; } .profile { display: none; } .main { padding: 18px; } .welcome { padding: 23px; } .hero-art { width: 35%; min-width: 110px; } .stats { grid-template-columns: repeat(2,1fr); } .cards { grid-template-columns: 1fr; } .topbar { flex-wrap: wrap; } .search { width: 100%; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INKVERSE | Your Creative Universe</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff80b4;--purple:#ad8af0;--blue:#75cbed;--mint:#7bd9b7;--yellow:#ffda78;--ink:#39334c;--muted:#81788f;--line:#eee5f3;--rainbow:linear-gradient(100deg,#ff80b4,#b28af2,#73c9ed,#77d9b7,#ffda78)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff5fa,#f7f3ff,#effaff);min-height:100vh}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;flex-shrink:0;background:#ffffffed;border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px;background:var(--rainbow);background-clip:text;color:transparent}
+.tagline{font-size:10px;color:#9a91a5;margin:2px 0 20px}
+.profile{display:flex;align-items:center;gap:10px;padding:11px;border-radius:15px;background:#fff2f8;margin-bottom:18px}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--rainbow);font-size:21px}
+.profile small{display:block;color:var(--muted)}
+.nav-heading{font-size:10px;font-weight:900;letter-spacing:1.5px;color:#aaa0b4;margin:17px 10px 7px}
+.nav-link{display:flex;gap:10px;align-items:center;text-decoration:none;color:#6f667e;font-weight:800;font-size:13px;padding:9px 11px;border-radius:11px;margin:2px 0}
+.nav-link:hover,.nav-link.active{background:linear-gradient(90deg,#fff0f7,#f1edff,#eaf8ff);color:#8058bd}
+.main{flex:1;min-width:0;padding:22px 28px 55px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.search{width:min(470px,65%);border:1px solid var(--line);background:white;border-radius:30px;padding:12px 17px}
+.top-actions{display:flex;gap:8px}
+.round{background:white;border:1px solid var(--line);border-radius:50%;width:42px;height:42px}
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:245px;padding:30px;border-radius:25px;background:linear-gradient(110deg,#ffe7f1,#eee9ff,#e1f7ff);overflow:hidden}
+.welcome h1{font-size:clamp(30px,4vw,45px);line-height:1.1;margin:8px 0}
+.welcome p{max-width:560px;line-height:1.7;color:#756b83}
+.hero-art{width:31%;max-width:300px;min-width:150px;height:190px;object-fit:cover;border-radius:20px}
+.btn{padding:11px 17px;border-radius:25px;background:var(--rainbow);color:#fff;font-weight:900}
+.btn.secondary{background:#f3edff;color:#7755ad}
+.btn.danger{background:#fff0f0;color:#b34d62}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:27px 0 13px}
+.section-head h2{font-size:21px;margin:0}
+.muted{color:var(--muted)}
+.stats,.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stats{margin:18px 0}
+.stat,.card,.panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 20px #55406608}
+.stat{padding:16px}
+.stat strong{display:block;font-size:22px;margin-top:5px}
+.stat small{color:var(--muted)}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{overflow:hidden}
+.card img{width:100%;height:145px;object-fit:cover;display:block}
+.card-body{padding:15px}
+.card h3{margin:0 0 5px;font-size:16px}
+.card p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.55}
+.studio-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.studio{background:white;border:1px solid var(--line);border-radius:16px;padding:17px 10px;text-align:center;color:#625875;font-weight:900}
+.studio span{display:block;font-size:27px;margin-bottom:7px}
+.banner{margin-top:25px;padding:22px;border-radius:19px;background:linear-gradient(100deg,#e8f8ff,#f4eaff,#fff0f6)}
+.page-title{font-size:30px;margin:5px 0 6px}
+.page-intro{color:var(--muted);line-height:1.7;margin:0 0 20px}
+.panel{padding:20px;margin:15px 0}
+.panel h2,.panel h3{margin-top:0}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.field label{font-weight:900;font-size:13px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #e8dfef;border-radius:12px;padding:11px 13px;background:#fff}
+.field textarea{min-height:125px;resize:vertical;line-height:1.6}
+.item-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.saved-item{padding:15px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow-wrap:anywhere}
+.saved-item h3{margin:0 0 5px}
+.saved-item p{color:var(--muted);white-space:pre-wrap}
+.saved-item img{max-width:100%;max-height:190px;object-fit:cover;border-radius:10px}
+.empty{padding:24px;border:1px dashed #d9c8e9;border-radius:16px;color:var(--muted);text-align:center;background:#fff9fd}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.upload-zone{padding:25px;border:2px dashed #c8a9e8;border-radius:18px;background:#fff8fd;text-align:center}
+.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:15px}
+.preview{border:1px solid var(--line);border-radius:13px;padding:9px;background:white;overflow-wrap:anywhere}
+.preview img,.preview video{width:100%;height:110px;object-fit:cover;border-radius:9px}
+.notice{padding:13px 15px;border-radius:13px;background:#fff7e5;color:#765c24;font-size:13px;line-height:1.6}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line)}
+.toggle-row:last-child{border:0}
+.small{font-size:12px}
+.pill{display:inline-block;border-radius:20px;padding:5px 9px;background:#eef8ff;color:#5385a0;font-size:11px;font-weight:900}
+.word-count{text-align:right;color:var(--muted);font-size:12px}
+.idea-result{padding:12px;border-radius:12px;background:linear-gradient(100deg,#fff2f8,#f2efff,#effaff);margin:12px 0;min-height:48px;line-height:1.6}
+.home-tools{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-top:18px}
+.feature-panel{background:#ffffffdc;border:1px solid var(--line);border-radius:18px;padding:18px}
+.feature-panel h3{margin:0 0 7px}
+.toast{position:fixed;bottom:22px;right:22px;z-index:30;background:#39334c;color:white;padding:12px 17px;border-radius:13px}
+footer{text-align:center;color:#92889e;padding:35px 10px;font-size:12px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #a17be8;outline-offset:3px}
+button,.nav-link,.studio,.card{transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover,.studio:hover,.card:hover{transform:translateY(-2px)}
+.dark-mode{--ink:#f4eefb;--muted:#c3b8d0;--line:#494158;background:#191626;color:var(--ink)}
+.dark-mode .sidebar,.dark-mode .panel,.dark-mode .card,.dark-mode .stat,.dark-mode .feature-panel,.dark-mode .saved-item{background:#29243a;color:var(--ink)}
+.dark-mode input,.dark-mode textarea,.dark-mode select{background:#211d30;color:white;border-color:#494158}
+.high-contrast{background:#fff!important;color:#000!important}
+.high-contrast .sidebar,.high-contrast .panel,.high-contrast .card,.high-contrast .stat{background:#fff!important;color:#000!important;border:2px solid #000}
+.large-text{font-size:18px}
+.reduce-motion *{animation:none!important;transition:none!important}
+.a11y-dyslexia{font-family:Arial,sans-serif!important;letter-spacing:.04em}
+.a11y-spacing{line-height:2!important;letter-spacing:.04em!important;word-spacing:.15em!important}
+.a11y-links a{text-decoration:underline!important}
+.a11y-big-buttons button{padding:16px 22px!important;font-size:16px!important}
+.a11y-focus :focus{outline:4px solid #ff9800!important;outline-offset:3px!important}
+.a11y-simple-font{font-family:Arial,sans-serif!important}
+.a11y-left{text-align:left!important}
+.a11y-paragraph p{margin-bottom:25px!important}
+.a11y-readable .reader,.a11y-readable .reading-area{max-width:700px;margin:auto}
+.a11y-narrow .reader,.a11y-narrow .reading-area{max-width:500px;margin:auto}
+.a11y-large-controls input,.a11y-large-controls select{min-height:48px;font-size:17px}
+.a11y-clear-borders .panel,.a11y-clear-borders .card{border:2px solid #8b79a8}
+.a11y-large-nav .nav-link{font-size:17px;padding:13px}
+.a11y-no-hover button:hover,.a11y-no-hover .card:hover{transform:none!important}
+.a11y-no-animation *{animation:none!important}
+.a11y-no-transition *{transition:none!important}
+.a11y-no-decoration .welcome:after{display:none!important}
+.a11y-soft{filter:saturate(.75)}
+.a11y-dark-reader .reader{background:#222;color:#fff}
+.a11y-yellow-reader .reader{background:#fff8cc;color:#222}
+.a11y-big-cursor{cursor:default}
+.a11y-big-cursor button,.a11y-big-cursor a{cursor:pointer}
+.a11y-text-left p{text-align:left!important}
+.a11y-hide-images img{visibility:hidden!important}
+.a11y-muted-images img{opacity:.35}
+.a11y-underline-all a{text-decoration:underline!important}
+.a11y-bold-text{font-weight:800!important}
+.a11y-no-background{background-image:none!important}
+.a11y-round-controls button,.a11y-round-controls input{border-radius:20px!important}
+.a11y-extra-panel .panel{padding:30px!important}
+.a11y-highlight-links a{background:#fff2a8!important;color:#222!important}
+.a11y-large-line{line-height:2.2!important}
+.a11y-large-words{word-spacing:.3em!important}
+.a11y-large-letters{letter-spacing:.1em!important}
+.a11y-wide-content .main{max-width:none!important}
+.a11y-calm .welcome{background:#f0f0f0!important}
+.a11y-no-shadow *{box-shadow:none!important}
+.a11y-visible-borders *{border-color:#555!important}
+.a11y-sticky-title .page-title{position:sticky;top:0;background:inherit}
+.a11y-reading-font .reader{font-family:Georgia,serif!important}
+.a11y-control-outline button,.a11y-control-outline input{outline:2px solid #7d58ad}
+.a11y-extra-gap .grid,.a11y-extra-gap .studio-grid{gap:25px!important}
+.a11y-bigger-icons .studio span{font-size:38px!important}
+.a11y-soft-pastels .panel,.a11y-soft-pastels .card{background:#fff9fc!important}
+.a11y-compact-nav .nav-link{padding:6px 8px}
+@media(max-width:1050px){.sidebar{width:220px}.grid{grid-template-columns:repeat(2,1fr)}.stats,.studio-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.app{display:block}.sidebar{position:relative;width:100%;height:auto;padding:14px}.sidebar nav{display:flex;overflow:auto;gap:4px}.nav-heading{display:none}.nav-link{white-space:nowrap}.profile{display:none}.main{padding:15px}.welcome{padding:20px}.hero-art{width:35%;min-width:100px;height:140px}.grid,.item-list{grid-template-columns:1fr}.topbar{flex-wrap:wrap}.search{width:100%}.form-grid,.home-tools{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="app">
-  <aside class="sidebar">
-    <div class="logo">✦ INKVERSE</div>
-    <div class="tagline">YOUR WORLD. YOUR STORY. YOUR UNIVERSE.</div>
-    <div class="profile">
-      <div class="avatar">🌸</div>
-      <div><strong id="profile-name">Creator</strong><small>Welcome back!</small></div>
-    </div>
-    <nav>
-      <div class="nav-heading">MAIN</div>
-      <a class="nav-link active" href="#home" onclick="showPage('home',this)">🏠 Home</a>
-      <a class="nav-link" href="#discover" onclick="showPage('discover',this)">🔎 Discover</a>
-      <a class="nav-link" href="#library" onclick="showPage('library',this)">📚 Manga Library</a>
-      <a class="nav-link" href="#my-creations" onclick="showPage('my-creations',this)">🎨 My Creations</a>
-      <a class="nav-link" href="#upload-centre" onclick="showPage('upload-centre',this)">📤 Upload Centre</a>
-      <div class="nav-heading">CREATE</div>
-      <a class="nav-link" href="#manga-studio" onclick="showPage('manga-studio',this)">🖋️ Manga Studio</a>
-      <a class="nav-link" href="#anime-studio" onclick="showPage('anime-studio',this)">🎬 Anime Studio</a>
-      <a class="nav-link" href="#webtoon-studio" onclick="showPage('webtoon-studio',this)">📱 Webtoon Studio</a>
-      <a class="nav-link" href="#story-studio" onclick="showPage('story-studio',this)">✍️ Story Writing</a>
-      <a class="nav-link" href="#world-builder" onclick="showPage('world-builder',this)">🏰 World Builder</a>
-      <a class="nav-link" href="#characters" onclick="showPage('characters',this)">🌟 Characters</a>
-      <div class="nav-heading">COMMUNITY</div>
-      <a class="nav-link" href="#community" onclick="showPage('community',this)">💬 Community</a>
-      <a class="nav-link" href="#clubs" onclick="showPage('clubs',this)">🫶 Clubs & Groups</a>
-      <a class="nav-link" href="#competitions" onclick="showPage('competitions',this)">🏆 Competitions</a>
-      <a class="nav-link" href="#events" onclick="showPage('events',this)">🎉 Events</a>
-      <div class="nav-heading">YOUR INKVERSE</div>
-      <a class="nav-link" href="#story-memory-manager" onclick="showPage('story-memory-manager',this)">🧠 Story Memory</a>
-      <a class="nav-link" href="#ai-studio" onclick="showPage('ai-studio',this)">✨ INKWAVE AI</a>
-      <a class="nav-link" href="#accessibility-centre" onclick="showPage('accessibility-centre',this)">♿ Accessibility Centre</a>
-      <a class="nav-link" href="#settings" onclick="showPage('settings',this)">⚙️ Settings</a>
-    </nav>
-  </aside>
+<aside class="sidebar">
+<div class="logo">INKVERSE ✦</div>
+<div class="tagline">YOUR WORLD. YOUR STORY. YOUR UNIVERSE.</div>
+<div class="profile"><div class="avatar">🌈</div><div><b id="profileName">Creator</b><small>Creative explorer</small></div></div>
+<nav id="navigation">
+<div class="nav-heading">DISCOVER</div>
+<a class="nav-link active" href="#home">🏠 Home</a>
+<a class="nav-link" href="#discover">🔎 Discover</a>
+<a class="nav-link" href="#library">📚 Manga Library</a>
+<div class="nav-heading">CREATE</div>
+<a class="nav-link" href="#creations">🎨 My Creations</a>
+<a class="nav-link" href="#uploads">📤 Upload Centre</a>
+<a class="nav-link" href="#manga">📖 Manga Studio</a>
+<a class="nav-link" href="#anime">🎬 Anime Studio</a>
+<a class="nav-link" href="#webtoon">📱 Webtoon Studio</a>
+<a class="nav-link" href="#writing">✍️ Story Writing</a>
+<a class="nav-link" href="#worlds">🌍 World Builder</a>
+<a class="nav-link" href="#characters">🧙 Characters</a>
+<div class="nav-heading">COMMUNITY</div>
+<a class="nav-link" href="#community">💬 Community</a>
+<a class="nav-link" href="#clubs">🫶 Clubs</a>
+<a class="nav-link" href="#competitions">🏆 Competitions</a>
+<a class="nav-link" href="#events">🎉 Events</a>
+<div class="nav-heading">TOOLS</div>
+<a class="nav-link" href="#memory">🧠 Story Memory</a>
+<a class="nav-link" href="#ai">✨ INKWAVE AI</a>
+<a class="nav-link" href="#accessibility">♿ Accessibility Centre</a>
+<a class="nav-link" href="#settings">⚙️ Settings</a>
+</nav>
+</aside>
+<main class="main">
+<header class="topbar">
+<input class="search" id="globalSearch" placeholder="Search your creations...">
+<div class="top-actions"><button class="round" id="themeButton" title="Dark mode">🌙</button><button class="round" onclick="go('accessibility')" title="Accessibility">♿</button></div>
+</header>
 
-  <main class="main">
-    <header class="topbar">
-      <input class="search" type="search" placeholder="🔎 Search stories, characters, creators...">
-      <div class="top-actions">
-        <button class="round-button" aria-label="Notifications">🔔</button>
-        <button class="round-button" aria-label="Profile">🌸</button>
-      </div>
-    </header>
+<section class="page active" id="home">
+<div class="welcome">
+<div><span class="pill">WELCOME TO YOUR CREATIVE UNIVERSE</span><h1>Make something <span style="background:var(--rainbow);background-clip:text;color:transparent">legendary.</span></h1><p>Dream up stories, design characters, build magical worlds and bring your imagination to life. Your next adventure starts here.</p><button class="btn" onclick="go('discover')">Explore INKVERSE ✨</button></div>
+<img class="hero-art" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700" alt="Fantasy landscape">
+</div>
+<div class="stats">
+<div class="stat">🎨<strong id="statProjects">0</strong><small>Creations</small></div>
+<div class="stat">📖<strong id="statStories">0</strong><small>Stories</small></div>
+<div class="stat">🧙<strong id="statCharacters">0</strong><small>Characters</small></div>
+<div class="stat">📤<strong id="statUploads">0</strong><small>Uploads this visit</small></div>
+</div>
+<div class="section-head"><h2>🚀 Your creative studios</h2></div>
+<div class="studio-grid">
+<button class="studio" onclick="go('manga')"><span>📖</span>Manga Studio</button>
+<button class="studio" onclick="go('anime')"><span>🎬</span>Anime Studio</button>
+<button class="studio" onclick="go('webtoon')"><span>📱</span>Webtoon Studio</button>
+<button class="studio" onclick="go('writing')"><span>✍️</span>Story Writing</button>
+<button class="studio" onclick="go('worlds')"><span>🌍</span>World Builder</button>
+<button class="studio" onclick="go('characters')"><span>🧙</span>Characters</button>
+<button class="studio" onclick="go('ai')"><span>✨</span>INKWAVE AI</button>
+<button class="studio" onclick="go('memory')"><span>🧠</span>Story Memory</button>
+</div>
+<div class="home-tools">
+<div class="feature-panel"><h3>🎯 Creator Quest</h3><p id="questText">Create a character with an unusual secret.</p><button class="btn" id="newQuest">New challenge</button><button class="btn secondary" id="completeQuest">Complete quest</button></div>
+<div class="feature-panel"><h3>💡 Idea Mixer</h3><p>Need an unexpected story idea?</p><div class="idea-result" id="ideaResult">Press the button to mix an idea!</div><button class="btn" id="mixIdea">Mix an idea ✨</button></div>
+</div>
+<div class="banner"><h2>🌟 Your imagination belongs here.</h2><p>Make stories, explore ideas and create at your own pace.</p></div>
+</section>
 
-    <section class="page-section active" id="home">
-      <div class="welcome">
-        <div>
-          <span class="rainbow-text"><strong>✦ YOUR CREATIVE UNIVERSE</strong></span>
-          <h1>Welcome to<br><span class="rainbow-text">INKVERSE!</span></h1>
-          <p>Where imagination becomes infinite and every creator belongs. Dream up stories, design characters and build worlds that are yours.</p>
-          <button class="primary-button" onclick="showPage('manga-studio')">Start Creating ✨</button>
-        </div>
-        <img class="hero-art" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700" alt="Dreamlike fantasy castle landscape">
-      </div>
+<section class="page" id="discover">
+<h1 class="page-title">🔎 Discover</h1><p class="page-intro">Find inspiration and explore creative possibilities.</p>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500" alt="Fantasy scenery"><div class="card-body"><h3>Fantasy worlds</h3><p>Dream up kingdoms, strange lands and magical places.</p><button class="btn" onclick="go('worlds')">Build a world</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500" alt="Art supplies"><div class="card-body"><h3>Creative art</h3><p>Plan characters, covers and illustrations.</p><button class="btn" onclick="go('characters')">Create character</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=500" alt="Writing desk"><div class="card-body"><h3>Story ideas</h3><p>Turn a tiny idea into a whole adventure.</p><button class="btn" onclick="go('writing')">Start writing</button></div></div>
+</div>
+</section>
 
-      <div class="stats">
-        <div class="stat"><span class="stat-icon">📖</span><strong>My Stories</strong><small>Your creative library</small></div>
-        <div class="stat"><span class="stat-icon">🎨</span><strong>My Artwork</strong><small>Your imagination</small></div>
-        <div class="stat"><span class="stat-icon">🌍</span><strong>My Worlds</strong><small>Worlds you've created</small></div>
-        <div class="stat"><span class="stat-icon">⭐</span><strong>My Characters</strong><small>Your original cast</small></div>
-      </div>
+<section class="page" id="library">
+<h1 class="page-title">📚 Manga Library</h1><p class="page-intro">Keep track of the manga and books you are reading.</p>
+<div class="panel"><h3>Add to your reading shelf</h3><div class="form-grid">
+<div class="field"><label>Title</label><input id="bookTitle" placeholder="Manga or book title"></div>
+<div class="field"><label>Author</label><input id="bookAuthor" placeholder="Author name"></div>
+<div class="field"><label>Reading status</label><select id="bookStatus"><option>Want to read</option><option>Currently reading</option><option>Finished</option><option>On hold</option></select></div>
+<div class="field"><label>Chapter / volume</label><input id="bookChapter" placeholder="Where you are"></div>
+</div><button class="btn" id="addBook">Add to library</button></div>
+<div class="item-list" id="bookList"></div>
+</section>
 
-      <div class="section-title"><h2>Explore Your Universe ✨</h2><a href="#discover" onclick="showPage('discover')">Explore all →</a></div>
-      <div class="cards">
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700" alt="Fantasy castle">
-          <div class="card-content"><h3>🏰 World Builder</h3><p>Create magical kingdoms, mysterious lands and incredible universes.</p></div>
-        </article>
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=700" alt="Anime-inspired illustration">
-          <div class="card-content"><h3>🌸 Anime Universe</h3><p>Explore characters, animation ideas and imaginative adventures.</p></div>
-        </article>
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=700" alt="Creative art supplies">
-          <div class="card-content"><h3>🎨 Creator Showcase</h3><p>Give your original creations a place to shine.</p></div>
-        </article>
-      </div>
+<section class="page" id="creations">
+<h1 class="page-title">🎨 My Creations</h1><p class="page-intro">Your saved stories, characters, manga plans and projects.</p>
+<div class="toolbar" id="creationFilters"><button class="btn secondary" data-filter="All">All</button><button class="btn secondary" data-filter="Story">Stories</button><button class="btn secondary" data-filter="Manga">Manga</button><button class="btn secondary" data-filter="Character">Characters</button><button class="btn secondary" data-filter="World">Worlds</button></div>
+<div class="item-list" id="creationList"></div>
+</section>
 
-      <div class="section-title"><h2>Your Creative Studios 🖋️</h2></div>
-      <div class="studio-grid">
-        <button class="studio" onclick="showPage('manga-studio')"><span>📚</span>Manga Studio</button>
-        <button class="studio" onclick="showPage('anime-studio')"><span>🎬</span>Anime Studio</button>
-        <button class="studio" onclick="showPage('webtoon-studio')"><span>📱</span>Webtoon Studio</button>
-        <button class="studio" onclick="showPage('story-studio')"><span>✍️</span>Story Writing</button>
-        <button class="studio" onclick="showPage('world-builder')"><span>🏰</span>World Builder</button>
-        <button class="studio" onclick="showPage('characters')"><span>🌟</span>Characters</button>
-        <button class="studio" onclick="showPage('ai-studio')"><span>✨</span>INKWAVE AI</button>
-        <button class="studio" onclick="showPage('upload-centre')"><span>📤</span>Upload Artwork</button>
-      </div>
+<section class="page" id="uploads">
+<h1 class="page-title">📤 Upload Centre</h1><p class="page-intro">Preview your own pictures, artwork, audio and video files.</p>
+<div class="upload-zone"><h2>Drop your creative files here</h2><p>Or choose files from your device.</p><input type="file" id="fileInput" multiple accept="image/*,audio/*,video/*"></div>
+<div class="preview-grid" id="uploadPreview"></div>
+<p class="notice">Uploads are previewed in this browser session. This demo does not upload files to an online server.</p>
+</section>
 
-      <div class="bottom-banner">
-        <h3>🌈 Every creator belongs in INKVERSE.</h3>
-        <p>Your ideas matter. Your stories matter. Let your imagination shine!</p>
-      </div>
-    </section>
+<section class="page" id="manga">
+<h1 class="page-title">📖 Manga Studio</h1><p class="page-intro">Plan your manga pages, panels, dialogue and scenes.</p>
+<div class="panel">
+<div class="field"><label>Manga title</label><input id="mangaTitle" placeholder="Your manga title"></div>
+<div class="form-grid"><div class="field"><label>Page number</label><input id="mangaPage" type="number" value="1"></div><div class="field"><label>Upload a reference image</label><input type="file" id="mangaImage" accept="image/*"></div></div>
+<div class="field"><label>Panel descriptions</label><textarea id="mangaText" placeholder="Panel 1: What happens?&#10;Panel 2: What happens next?"></textarea></div>
+<div class="field"><label>Dialogue</label><textarea id="mangaDialogue" placeholder="Character dialogue..."></textarea></div>
+<button class="btn" id="saveManga">Save manga plan</button>
+</div>
+</section>
 
-    <section class="page-section" id="discover"><h1>Discover ✨</h1><p>Explore stories, artwork, characters and new creative worlds.</p></section>
-    <section class="page-section" id="library"><h1>📚 Manga Library</h1><p>Your reading universe is waiting to be filled.</p></section>
-    <section class="page-section" id="my-creations"><h1>🎨 My Creations</h1><p>Your stories, artwork, manga and projects will appear here.</p></section>
-    <section class="page-section" id="upload-centre"><h1>📤 Upload Centre</h1><p>Choose artwork and creative files from your device.</p><input type="file" id="creative-file-upload" multiple accept="image/*,audio/*,video/*,.pdf"><div id="upload-preview"></div></section>
-    <section class="page-section" id="manga-studio"><h1>🖋️ Manga Studio</h1><p>Bring your manga ideas to life.</p></section>
-    <section class="page-section" id="anime-studio"><h1>🎬 Anime Studio</h1><p>Plan your own animated adventures.</p></section>
-    <section class="page-section" id="webtoon-studio"><h1>📱 Webtoon Studio</h1><p>Create vertical stories and comics.</p></section>
-    <section class="page-section" id="story-studio"><h1>✍️ Story Writing</h1><p>Write your next unforgettable story.</p></section>
-    <section class="page-section" id="world-builder"><h1>🏰 World Builder</h1><p>Design kingdoms, maps and fantasy worlds.</p></section>
-    <section class="page-section" id="characters"><h1>🌟 Characters</h1><p>Create and organise your original characters.</p></section>
-    <section class="page-section" id="community"><h1>💬 Community</h1><p>A place for creative ideas and inspiration.</p></section>
-    <section class="page-section" id="clubs"><h1>🫶 Clubs & Groups</h1><p>Find people who enjoy creating similar things.</p></section>
-    <section class="page-section" id="competitions"><h1>🏆 Competitions</h1><p>Creative challenges and showcases.</p></section>
-    <section class="page-section" id="events"><h1>🎉 Events</h1><p>Celebrate creativity throughout the year.</p></section>
-    <section class="page-section" id="story-memory-manager"><h1>🧠 Story Memory</h1><p>Keep track of your characters, worlds and plots.</p><label for="memory-category">Category</label><select id="memory-category"><option>General</option><option>Characters</option><option>Worlds</option><option>Plot</option><option>Relationships</option><option>Chapters</option></select><textarea id="memory-note" placeholder="Write a story note..." rows="5"></textarea><button class="primary-button" onclick="saveStoryNote()">Save Note</button><div id="memory-notes"></div></section>
-    <section class="page-section" id="ai-studio"><h1>✨ INKWAVE AI</h1><p>Let imagination flow. Brainstorm story ideas and characters.</p><textarea id="inkwave-prompt" rows="4" placeholder="Tell INKWAVE what you are creating..."></textarea><button class="primary-button" onclick="alert('INKWAVE AI needs a connected AI service before it can generate replies.')">Create with INKWAVE</button></section>
-    <section class="page-section" id="accessibility-centre"><h1>♿ Accessibility Centre</h1><p>Explore reading, display and navigation preferences.</p><button onclick="document.body.style.fontSize='18px'">Larger text</button><button onclick="document.body.classList.toggle('high-contrast')">Toggle contrast</button></section>
-    <section class="page-section" id="settings"><h1>⚙️ Settings</h1><p>Personalise your INKVERSE experience.</p></section>
-  </main>
+<section class="page" id="anime">
+<h1 class="page-title">🎬 Anime Studio</h1><p class="page-intro">Plan scenes, actions, camera angles and sound.</p>
+<div class="panel">
+<div class="field"><label>Project title</label><input id="animeTitle" placeholder="Anime project title"></div>
+<div class="field"><label>Scene number</label><input id="animeScene" type="number" value="1"></div>
+<div class="field"><label>Scene action</label><textarea id="animeAction" placeholder="Describe what happens in this scene..."></textarea></div>
+<div class="field"><label>Camera direction</label><textarea id="animeCamera" placeholder="Wide shot, close-up, camera movement..."></textarea></div>
+<div class="field"><label>Audio and dialogue</label><textarea id="animeAudio" placeholder="Music, sound effects and dialogue..."></textarea></div>
+<button class="btn" id="saveAnime">Save anime scene</button>
+</div>
+</section>
+
+<section class="page" id="webtoon">
+<h1 class="page-title">📱 Webtoon Studio</h1><p class="page-intro">Plan vertical episodes and scrolling panels.</p>
+<div class="panel">
+<div class="field"><label>Webtoon title</label><input id="webtoonTitle" placeholder="Your webtoon title"></div>
+<div class="field"><label>Episode number</label><input id="webtoonEpisode" type="number" value="1"></div>
+<div class="field"><label>Episode summary</label><textarea id="webtoonSummary" placeholder="What happens in this episode?"></textarea></div>
+<div class="field"><label>Panel-by-panel plan</label><textarea id="webtoonPanels" placeholder="Panel 1...&#10;Panel 2...&#10;Panel 3..."></textarea></div>
+<button class="btn" id="saveWebtoon">Save webtoon episode</button>
+</div>
+</section>
+
+<section class="page" id="writing">
+<h1 class="page-title">✍️ Story Writing</h1><p class="page-intro">Write chapters, scenes, dialogue and adventures.</p>
+<div class="panel">
+<div class="field"><label>Story title</label><input id="storyTitle" placeholder="Name your story"></div>
+<div class="field"><label>Chapter</label><input id="storyChapter" placeholder="Chapter 1: The beginning"></div>
+<div class="field"><label>Your story</label><textarea id="storyText" style="min-height:300px" placeholder="Once upon a time..."></textarea><div class="word-count" id="storyWordCount">0 words</div></div>
+<button class="btn" id="saveStory">Save story</button><button class="btn secondary" id="clearStory">Clear editor</button>
+</div>
+</section>
+
+<section class="page" id="worlds">
+<h1 class="page-title">🌍 World Builder</h1><p class="page-intro">Create kingdoms, cities, magical systems and entire universes.</p>
+<div class="panel">
+<div class="field"><label>World name</label><input id="worldName" placeholder="Name your world"></div>
+<div class="field"><label>World type</label><select id="worldType"><option>Fantasy</option><option>Modern supernatural</option><option>Science fiction</option><option>School fantasy</option><option>Adventure</option><option>Other</option></select></div>
+<div class="field"><label>Locations</label><textarea id="worldPlaces" placeholder="Cities, forests, schools, castles..."></textarea></div>
+<div class="field"><label>History and lore</label><textarea id="worldLore" placeholder="What makes this world special?"></textarea></div>
+<button class="btn" id="saveWorld">Save world</button>
+</div>
+</section>
+
+<section class="page" id="characters">
+<h1 class="page-title">🧙 Character Creator</h1><p class="page-intro">Build heroes, villains, friends, rivals and mysterious strangers.</p>
+<div class="panel">
+<div class="field"><label>Character name</label><input id="charName" placeholder="Character name"></div>
+<div class="form-grid"><div class="field"><label>Role</label><input id="charRole" placeholder="Hero, villain, friend..."></div><div class="field"><label>Personality</label><input id="charPersonality" placeholder="Shy, bold, chaotic..."></div></div>
+<div class="field"><label>Abilities and skills</label><textarea id="charAbilities" placeholder="Powers, talents, special skills..."></textarea></div>
+<div class="field"><label>Backstory</label><textarea id="charBackstory" placeholder="Where did they come from?"></textarea></div>
+<button class="btn" id="saveCharacter">Save character</button>
+</div>
+</section>
+
+<section class="page" id="community">
+<h1 class="page-title">💬 Community</h1><p class="page-intro">A place to plan discussions and share creative ideas.</p>
+<div class="panel"><h2>Community ideas</h2><p>Future community features can include moderated discussions, creator showcases, collaboration spaces and feedback circles.</p><p class="notice">This version is a local demo. It does not publish posts or connect different users online.</p></div>
+</section>
+
+<section class="page" id="clubs">
+<h1 class="page-title">🫶 Clubs</h1><p class="page-intro">Create your own club ideas for stories, manga, art or animation.</p>
+<div class="panel"><div class="field"><label>Club name</label><input id="clubName" placeholder="Name your club"></div><div class="field"><label>What is your club about?</label><textarea id="clubAbout" placeholder="Describe your club..."></textarea></div><button class="btn" id="saveClub">Save club idea</button></div>
+<div class="item-list" id="clubList"></div>
+</section>
+
+<section class="page" id="competitions">
+<h1 class="page-title">🏆 Competitions</h1><p class="page-intro">Creative challenges to inspire your next project.</p>
+<div class="grid">
+<div class="card"><div class="card-body"><h3>Character Challenge</h3><p>Create a character with a secret identity.</p><button class="btn" onclick="go('characters')">Start creating</button></div></div>
+<div class="card"><div class="card-body"><h3>Worldbuilding Challenge</h3><p>Invent a world with an unusual rule.</p><button class="btn" onclick="go('worlds')">Build a world</button></div></div>
+<div class="card"><div class="card-body"><h3>Short Story Challenge</h3><p>Write a story that begins with a mystery.</p><button class="btn" onclick="go('writing')">Write a story</button></div></div>
+</div>
+</section>
+
+<section class="page" id="events">
+<h1 class="page-title">🎉 Events</h1><p class="page-intro">Seasonal celebrations and creative activities.</p>
+<div class="grid">
+<div class="card"><div class="card-body"><h3>🌸 Spring Art Day</h3><p>Make a colourful character or setting.</p></div></div>
+<div class="card"><div class="card-body"><h3>🎃 Spooky Story Week</h3><p>Write a mysterious story. Keep it as spooky as you like.</p></div></div>
+<div class="card"><div class="card-body"><h3>🎄 Winter Creation Festival</h3><p>Make a festive manga, story or character.</p></div></div>
+</div>
+</section>
+
+<section class="page" id="memory">
+<h1 class="page-title">🧠 Story Memory</h1><p class="page-intro">Keep important facts about your stories in one place.</p>
+<div class="panel">
+<div class="field"><label>Category</label><select id="memoryCategory"><option>General</option><option>Characters</option><option>Worlds</option><option>Plot</option><option>Relationships</option><option>Chapters</option></select></div>
+<div class="field"><label>Story or project name</label><input id="memoryStory" placeholder="Which story is this for?"></div>
+<div class="field"><label>Memory note</label><textarea id="memoryNote" placeholder="Write down something important..."></textarea></div>
+<button class="btn" id="saveMemory">Save memory</button>
+</div>
+<div class="item-list" id="memoryList"></div>
+</section>
+
+<section class="page" id="ai">
+<h1 class="page-title">✨ INKWAVE AI</h1><p class="page-intro">Create prompts for story ideas, character concepts, manga scenes and artwork.</p>
+<div class="panel">
+<div class="field"><label>What do you want help creating?</label><select id="aiType"><option>Character design</option><option>Fantasy landscape</option><option>Manga scene</option><option>Story idea</option><option>Anime concept</option><option>Worldbuilding</option><option>Book cover</option></select></div>
+<div class="field"><label>Describe your idea</label><textarea id="aiPrompt" placeholder="Tell INKWAVE what you imagine..."></textarea></div>
+<div class="field"><label>Art style or extra details</label><input id="aiStyle" placeholder="Anime, colourful, magical, detailed..."></div>
+<button class="btn" id="preparePrompt">Create AI prompt</button>
+<div class="field"><label>Your generated prompt</label><textarea id="aiOutput" readonly placeholder="Your prompt will appear here..."></textarea></div>
+<button class="btn secondary" id="copyPrompt">Copy prompt</button><button class="btn secondary" id="savePrompt">Save prompt</button>
+<p class="notice">This demo prepares prompts. It does not generate images or connect to an AI service yet. Real AI image generation needs a secure server connection.</p>
+</div>
+</section>
+
+<section class="page" id="accessibility">
+<h1 class="page-title">♿ Accessibility Centre</h1>
+<p class="page-intro">Choose the settings that make INKVERSE easier and more comfortable to use. You can turn on more than one.</p>
+<div class="panel"><h2>Your accessibility settings</h2><p id="a11yEnabledCount" class="pill">0 enabled</p><p class="muted small">40 options are available below.</p></div>
+<div id="a11yOptions"></div>
+<div class="toolbar"><button class="btn secondary" id="a11yReset">Reset all options</button></div>
+<p class="notice">These settings adjust this website's appearance and controls. Some features, such as live captions and screen-reader support, also depend on your device, browser and content.</p>
+</section>
+
+<section class="page" id="settings">
+<h1 class="page-title">⚙️ Settings</h1><p class="page-intro">Personalise your INKVERSE workspace.</p>
+<div class="panel">
+<div class="field"><label>Display name</label><input id="displayName" placeholder="Your display name"></div>
+<button class="btn" id="saveSettings">Save display name</button>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<h3>My local data</h3><p class="muted small">Your saved demo projects are stored in this browser.</p>
+<button class="btn secondary" id="exportData">Export my data</button>
+<button class="btn danger" id="clearData">Clear local data</button>
+</div>
+</section>
+
+<footer>✦ INKVERSE · Your World. Your Story. Your Universe.</footer>
+</main>
 </div>
 
 <script>
-  function showPage(pageId, link) {
-    document.querySelectorAll('.page-section').forEach(section => {
-      section.classList.remove('active');
-    });
-    const page = document.getElementById(pageId);
-    if (page) page.classList.add('active');
-    document.querySelectorAll('.nav-link').forEach(item => item.classList.remove('active'));
-    if (link) link.classList.add('active');
-    window.scrollTo({top: 0, behavior: 'smooth'});
-  }
+const $=id=>document.getElementById(id);
+const STORE='inkverseFullDemo_v2';
+const fresh=()=>({projects:[],books:[],memories:[],clubs:[],displayName:'Creator'});
+let data;
+try{data=JSON.parse(localStorage.getItem(STORE))||fresh()}catch(e){data=fresh()}
+let uploadedThisVisit=0;
+let currentFilter='All';
+let lastPrompt='';
+function persist(){localStorage.setItem(STORE,JSON.stringify(data));renderAll()}
+function safe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+ window.location.hash=id;window.scrollTo(0,0);
+}
+document.querySelectorAll('.nav-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.getAttribute('href').slice(1))}));
+function addProject(type,title,content){
+ if(!title.trim()){alert('Please add a title first.');return}
+ data.projects.unshift({id:Date.now()+Math.random(),type,title:title.trim(),content,date:new Date().toLocaleDateString()});
+ persist();showToast('Saved to My Creations ✨');
+}
+function showToast(message){
+ const t=document.createElement('div');t.className='toast';t.textContent=message;document.body.appendChild(t);setTimeout(()=>t.remove(),2400);
+}
+function renderAll(){
+ $('profileName').textContent=data.displayName||'Creator';
+ $('displayName').value=data.displayName||'';
+ $('statProjects').textContent=data.projects.length;
+ $('statStories').textContent=data.projects.filter(x=>x.type==='Story').length;
+ $('statCharacters').textContent=data.projects.filter(x=>x.type==='Character').length;
+ $('statUploads').textContent=uploadedThisVisit;
+ renderProjects();renderBooks();renderMemories();renderClubs();
+}
+function renderProjects(){
+ const list=data.projects.filter(x=>currentFilter==='All'||x.type===currentFilter);
+ $('creationList').innerHTML=list.length?list.map(x=>`<article class="saved-item"><span class="pill">${safe(x.type)}</span><h3>${safe(x.title)}</h3><small>${safe(x.date)}</small><p>${safe(x.content).slice(0,700)}</p><button class="btn danger" data-delete-project="${x.id}">Delete</button></article>`).join(''):'<div class="empty">Your creations will appear here when you save a project.</div>';
+ document.querySelectorAll('[data-delete-project]').forEach(b=>b.onclick=()=>{data.projects=data.projects.filter(x=>String(x.id)!==b.dataset.deleteProject);persist()});
+}
+$('creationFilters').addEventListener('click',e=>{let b=e.target.closest('[data-filter]');if(b){currentFilter=b.dataset.filter;renderProjects()}});
+$('saveStory').onclick=()=>addProject('Story',$('storyTitle').value,($('storyChapter').value?$('storyChapter').value+'\n\n':'')+$('storyText').value);
+$('clearStory').onclick=()=>{if(confirm('Clear the story editor?')){$('storyTitle').value='';$('storyChapter').value='';$('storyText').value='';$('storyWordCount').textContent='0 words'}};
+$('storyText').addEventListener('input',()=>{const n=$('storyText').value.trim().split(/\s+/).filter(Boolean).length;$('storyWordCount').textContent=n+' word'+(n===1?'':'s')});
+$('saveManga').onclick=()=>addProject('Manga',$('mangaTitle').value,'Page '+$('mangaPage').value+'\n\n'+$('mangaText').value+'\n\nDialogue:\n'+$('mangaDialogue').value);
+$('saveAnime').onclick=()=>addProject('Animation',$('animeTitle').value,'Scene '+$('animeScene').value+'\n\nAction:\n'+$('animeAction').value+'\n\nCamera:\n'+$('animeCamera').value+'\n\nAudio:\n'+$('animeAudio').value);
+$('saveWebtoon').onclick=()=>addProject('Webtoon',$('webtoonTitle').value,'Episode '+$('webtoonEpisode').value+'\n\n'+$('webtoonSummary').value+'\n\nPanels:\n'+$('webtoonPanels').value);
+$('saveWorld').onclick=()=>addProject('World',$('worldName').value,'Type: '+$('worldType').value+'\n\nLocations:\n'+$('worldPlaces').value+'\n\nLore:\n'+$('worldLore').value);
+$('saveCharacter').onclick=()=>addProject('Character',$('charName').value,'Role: '+$('charRole').value+'\nPersonality: '+$('charPersonality').value+'\nAbilities: '+$('charAbilities').value+'\n\nBackstory:\n'+$('charBackstory').value);
+$('saveMemory').onclick=()=>{
+ let note=$('memoryNote').value.trim();if(!note){alert('Write a note first.');return}
+ data.memories.unshift({category:$('memoryCategory').value,story:$('memoryStory').value,note,date:new Date().toLocaleDateString()});
+ $('memoryNote').value='';persist();
+};
+function renderMemories(){
+ $('memoryList').innerHTML=data.memories.length?data.memories.map((m,i)=>`<article class="saved-item"><span class="pill">${safe(m.category)}</span><h3>${safe(m.story||'Story note')}</h3><p>${safe(m.note)}</p><button class="btn danger" data-delete-memory="${i}">Delete</button></article>`).join(''):'<div class="empty">No story notes saved yet.</div>';
+ document.querySelectorAll('[data-delete-memory]').forEach(b=>b.onclick=()=>{data.memories.splice(Number(b.dataset.deleteMemory),1);persist()});
+}
+$('addBook').onclick=()=>{
+ if(!$('bookTitle').value.trim()){alert('Add a title first.');return}
+ data.books.unshift({title:$('bookTitle').value,author:$('bookAuthor').value,status:$('bookStatus').value,chapter:$('bookChapter').value});
+ $('bookTitle').value='';$('bookAuthor').value='';$('bookChapter').value='';persist();
+};
+function renderBooks(){
+ $('bookList').innerHTML=data.books.length?data.books.map((b,i)=>`<article class="saved-item"><h3>📖 ${safe(b.title)}</h3><p>${safe(b.author)} · ${safe(b.chapter)}<br>Status: ${safe(b.status)}</p><button class="btn danger" data-delete-book="${i}">Remove</button></article>`).join(''):'<div class="empty">Your reading shelf is empty. Add a title above.</div>';
+ document.querySelectorAll('[data-delete-book]').forEach(b=>b.onclick=()=>{data.books.splice(Number(b.dataset.deleteBook),1);persist()});
+}
+$('saveClub').onclick=()=>{
+ if(!$('clubName').value.trim()){alert('Give your club idea a name.');return}
+ data.clubs.unshift({name:$('clubName').value,about:$('clubAbout').value});$('clubName').value='';$('clubAbout').value='';persist();
+};
+function renderClubs(){
+ $('clubList').innerHTML=data.clubs.length?data.clubs.map((c,i)=>`<article class="saved-item"><h3>🫶 ${safe(c.name)}</h3><p>${safe(c.about)}</p><button class="btn danger" data-delete-club="${i}">Delete idea</button></article>`).join(''):'<div class="empty">Your club ideas will appear here.</div>';
+ document.querySelectorAll('[data-delete-club]').forEach(b=>b.onclick=()=>{data.clubs.splice(Number(b.dataset.deleteClub),1);persist()});
+}
+$('fileInput').addEventListener('change',e=>{
+ const box=$('uploadPreview');
+ Array.from(e.target.files).forEach(file=>{
+  uploadedThisVisit++;const url=URL.createObjectURL(file);const item=document.createElement('div');item.className='preview';
+  let media='';
+  if(file.type.startsWith('image/'))media=`<img src="${url}" alt="Uploaded preview">`;
+  else if(file.type.startsWith('video/'))media=`<video src="${url}" controls></video>`;
+  else if(file.type.startsWith('audio/'))media=`<audio src="${url}" controls style="width:100%"></audio>`;
+  else media='📄';
+  item.innerHTML=media+`<small>${safe(file.name)}</small>`;box.appendChild(item);
+ });
+ $('statUploads').textContent=uploadedThisVisit;
+});
+$('preparePrompt').onclick=()=>{
+ let kind=$('aiType').value,idea=$('aiPrompt').value.trim(),style=$('aiStyle').value.trim();
+ if(!idea){alert('Describe your idea first.');return}
+ lastPrompt=`Create: ${kind}.\nMain description: ${idea}\nAdditional style and details: ${style||'Use a clear, polished, imaginative composition.'}\nKeep the result original and suitable for a creative storytelling project.`;
+ $('aiOutput').value=lastPrompt;
+};
+$('copyPrompt').onclick=async()=>{
+ if(!$('aiOutput').value){alert('Prepare a prompt first.');return}
+ try{await navigator.clipboard.writeText($('aiOutput').value);showToast('Prompt copied!')}
+ catch(e){$('aiOutput').select();document.execCommand('copy');showToast('Prompt copied!')}
+};
+$('savePrompt').onclick=()=>{if(!$('aiOutput').value){alert('Prepare a prompt first.');return}addProject('AI Prompt','Prompt: '+$('aiType').value,$('aiOutput').value)};
+$('saveSettings').onclick=()=>{data.displayName=$('displayName').value.trim()||'Creator';persist();showToast('Display name saved!')};
+$('themeButton').onclick=()=>{document.body.classList.toggle('dark-mode');$('themeButton').textContent=document.body.classList.contains('dark-mode')?'☀️':'🌙'};
+const quests=['Create a character with an unusual secret.','Invent a school hidden inside a giant tree.','Write a story where the villain saves the hero.','Design a magical object with a strange rule.','Create a kingdom that floats above the clouds.','Invent a character who has a power they do not understand.'];
+const ideas={heroes:['a shy dragon tamer','a runaway prince','a curious inventor','a mysterious student','a cheerful ghost'],places:['a floating library','a forgotten moon kingdom','a school beneath the sea','a city inside a giant tree','a village where time stops'],twists:['the map changes every night','their best clue is a lie','the villain is protecting everyone','the magic has a mind of its own','their enemy knows their future']};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+$('newQuest').onclick=()=>{$('questText').textContent=pick(quests)};
+$('completeQuest').onclick=()=>showToast('Quest completed! Your creativity counts 🎉');
+$('mixIdea').onclick=()=>{$('ideaResult').textContent='What if '+pick(ideas.heroes)+' discovers '+pick(ideas.places)+' and then '+pick(ideas.twists)+'?'};
+$('globalSearch').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){
+  let q=e.target.value.trim().toLowerCase();if(!q)return;
+  let found=data.projects.filter(p=>(p.title+' '+p.content+' '+p.type).toLowerCase().includes(q));
+  go('creations');
+  $('creationList').innerHTML=found.length?found.map(x=>`<article class="saved-item"><span class="pill">${safe(x.type)}</span><h3>${safe(x.title)}</h3><p>${safe(x.content).slice(0,400)}</p></article>`).join(''):'<div class="empty">No saved creations matched that search.</div>';
+ }
+});
+$('exportData').onclick=()=>{
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='inkverse-my-data.json';a.click();URL.revokeObjectURL(a.href);
+};
+$('clearData').onclick=()=>{
+ if(confirm('This will erase saved demo projects, reading shelf, notes and club ideas from this browser. Continue?')){data=fresh();persist();showToast('Local demo data cleared.')}
+};
 
-  function saveStoryNote() {
-    const category = document.getElementById('memory-category').value;
-    const note = document.getElementById('memory-note').value.trim();
-    if (!note) {
-      alert('Write a note first!');
-      return;
-    }
-    const saved = JSON.parse(localStorage.getItem('inkverseStoryNotes') || '[]');
-    saved.push({category, note});
-    localStorage.setItem('inkverseStoryNotes', JSON.stringify(saved));
-    document.getElementById('memory-note').value = '';
-    displayStoryNotes();
-  }
-
-  function displayStoryNotes() {
-    const saved = JSON.parse(localStorage.getItem('inkverseStoryNotes') || '[]');
-    const container = document.getElementById('memory-notes');
-    if (!container) return;
-    container.innerHTML = saved.map(item =>
-      '<article class="card-content"><strong>' +
-      escapeNote(item.category) + '</strong><p>' +
-      escapeNote(item.note) + '</p></article>'
-    ).join('');
-  }
-
-  function escapeNote(value) {
-    const element = document.createElement('span');
-    element.textContent = value;
-    return element.innerHTML;
-  }
-
-  displayStoryNotes();
-
-  const uploadInput = document.getElementById('creative-file-upload');
-  if (uploadInput) {
-    uploadInput.addEventListener('change', function() {
-      const preview = document.getElementById('upload-preview');
-      preview.innerHTML = '';
-      Array.from(this.files).forEach(file => {
-        const item = document.createElement('p');
-        item.textContent = '📎 ' + file.name;
-        preview.appendChild(item);
-      });
-    });
-  }
+/* 40 ACCESSIBILITY OPTIONS */
+const accessibilityOptions=[
+['Vision & display',[
+['Larger text','Increase the overall text size.','large-text'],
+['High contrast','Use stronger black and white contrast.','high-contrast'],
+['Dyslexia-friendly font','Use a simple, spaced font.','a11y-dyslexia'],
+['Dark reading panel','Make reading panels dark.','a11y-dark-reader'],
+['Yellow reading panel','Use a soft yellow reading background.','a11y-yellow-reader'],
+['Bigger cursor','Use a larger cursor style.','a11y-big-cursor'],
+['Hide images','Hide images on the page.','a11y-hide-images'],
+['Fade images','Make images less visually strong.','a11y-muted-images'],
+['Remove background effects','Remove background gradients and effects.','a11y-no-background'],
+['Soft pastel colours','Use softer colours on panels and cards.','a11y-soft']
+]],
+['Reading & text',[
+['Extra line spacing','Add more room between lines.','a11y-large-line'],
+['Extra letter spacing','Separate letters slightly.','a11y-large-letters'],
+['Extra word spacing','Add more space between words.','a11y-large-words'],
+['Left-aligned text','Align text to the left.','a11y-left'],
+['Simple font','Use a plain sans-serif font.','a11y-simple-font'],
+['Reading width','Keep reading panels to a comfortable width.','a11y-readable'],
+['Narrow reading column','Use a narrower reading column.','a11y-narrow'],
+['Georgia reading font','Use a serif font in reading panels.','a11y-reading-font'],
+['More paragraph spacing','Add space below paragraphs.','a11y-paragraph'],
+['Bold text','Make text heavier and bolder.','a11y-bold-text']
+]],
+['Navigation & controls',[
+['Underline links','Underline links so they are easier to spot.','a11y-links'],
+['Strong keyboard focus','Show a strong focus outline.','a11y-focus'],
+['Larger buttons','Make buttons larger.','a11y-big-buttons'],
+['Larger form controls','Make input fields and selectors taller.','a11y-large-controls'],
+['Highlight links','Highlight links with a clear background.','a11y-highlight-links'],
+['Clear section borders','Make cards and panels easier to distinguish.','a11y-clear-borders'],
+['Bigger navigation labels','Increase sidebar navigation text size.','a11y-large-nav'],
+['Compact navigation','Reduce spacing in the navigation.','a11y-compact-nav'],
+['Outline controls','Add outlines around buttons and fields.','a11y-control-outline'],
+['Rounder controls','Use rounder buttons and fields.','a11y-round-controls']
+]],
+['Movement & comfort',[
+['Reduced motion','Stop most movement and animations.','reduce-motion'],
+['Stop hover movement','Stop cards and buttons moving on hover.','a11y-no-hover'],
+['Disable animations','Turn off animations.','a11y-no-animation'],
+['Disable transitions','Turn off transition effects.','a11y-no-transition'],
+['Remove decorative effects','Remove decorative effects from the welcome area.','a11y-no-decoration'],
+['More space around panels','Increase panel padding.','a11y-extra-panel'],
+['Extra space between cards','Add more space between cards.','a11y-extra-gap'],
+['Bigger icons','Increase the size of studio icons.','a11y-bigger-icons'],
+['No shadows','Remove shadows from the interface.','a11y-no-shadow'],
+['Visible borders','Make borders darker and easier to see.','a11y-visible-borders']
+]]
+];
+let optionNumber=0;
+accessibilityOptions.forEach(group=>{
+ const panel=document.createElement('div');panel.className='panel a11y-panel';
+ const heading=document.createElement('h2');heading.textContent=group[0];panel.appendChild(heading);
+ group[1].forEach(option=>{
+  optionNumber++;
+  const row=document.createElement('div');row.className='toggle-row';
+  const info=document.createElement('div');
+  const name=document.createElement('b');name.textContent=optionNumber+'. '+option[0];
+  const description=document.createElement('div');description.className='muted small';description.textContent=option[1];
+  info.append(name,description);
+  const toggle=document.createElement('input');toggle.type='checkbox';toggle.className='a11y-toggle';toggle.id='a11y'+optionNumber;toggle.setAttribute('aria-label',option[0]);
+  toggle.addEventListener('change',()=>{document.body.classList.toggle(option[2],toggle.checked);updateA11yCount()});
+  row.append(info,toggle);panel.appendChild(row);
+ });
+ $('a11yOptions').appendChild(panel);
+});
+function updateA11yCount(){
+ const count=document.querySelectorAll('.a11y-toggle:checked').length;
+ $('a11yEnabledCount').textContent=count+' enabled';
+}
+$('a11yReset').onclick=()=>{
+ document.querySelectorAll('.a11y-toggle').forEach(toggle=>{
+  toggle.checked=false;
+  const group=accessibilityOptions.flatMap(g=>g[1]);
+  const option=group[Number(toggle.id.replace('a11y',''))-1];
+  if(option)document.body.classList.remove(option[2]);
+ });
+ updateA11yCount();showToast('Accessibility options reset.');
+};
+renderAll();
+const hash=location.hash.slice(1);
+if(hash&&document.getElementById(hash)?.classList.contains('page'))go(hash);
 </script>
 </body>
 </html>
