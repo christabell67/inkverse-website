@@ -1362,3 +1362,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   });
 });
+// INKVERSE NAVIGATION FIX
+function go(pageId) {
+    showPage(pageId);
+}
